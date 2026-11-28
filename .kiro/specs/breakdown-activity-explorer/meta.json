@@ -1,0 +1,48 @@
+{
+    "specId":  "57bc4a04-3321-458f-81ea-6023ee3d573d",
+    "name":  "breakdown-activity-explorer",
+    "status":  "draft-awaiting-owner-decisions",
+    "createdAt":  "2026-11-27",
+    "revisedAt":  "2026-11-28",
+    "revisionReason":  "Additive update: SOURCE_OF_TRUTH.md added as approved baseline. Findings from the first version (latest operational workbook and database, 2026-11-27) are kept. See source-state.md.",
+    "sourceOfTruth":  "SOURCE_OF_TRUTH.md",
+    "approvedWorkbook":  {
+                             "file":  "SOP L1 AGIT.xlsx",
+                             "sha256":  "AA7B8166DEB3CC5944C40793101282F8CE37325E2662CD5B46FAB4E7DA7D0092",
+                             "location":  "C:\\Users\\rahma\\OneDrive\\Documents\\worklens2",
+                             "sheet":  "Breakdown Activity",
+                             "headerRange":  "A1:AJ1",
+                             "headerColumns":  36,
+                             "excluded":  "AL:BI pivot area (Q-S5)"
+                         },
+    "latestOperationalWorkbookRepoRoot":  {
+                                         "sha256":  "5B082D10DFC336394B91D1597CED644778EE3E442B852BB7DF034BFF08AD8A70",
+                                         "headerColumns":  37,
+                                         "observedOn":  "2026-11-27",
+                                         "note":  "Different hash from the approved baseline. Re-verification pending (Q-S1). The database closely follows it. Not a declared error."
+                                     },
+    "verifiedOnApprovedBaseline":  {
+                                       "activities":  3489,
+                                       "nonActivityLinkOnlyRows":  6,
+                                       "dataRows":  3495,
+                                       "unreviewed":  252,
+                                       "unreviewedRows":  "3239-3490",
+                                       "linkOnlyRows":  [3526, 3535, 3537, 3538, 3539, 3540]
+                                   },
+    "observedDatabase":  {
+                             "records":  3509,
+                             "concatOnlyInDatabase":  20,
+                             "matchingRowsDifferingFromApproved":  486,
+                             "unreviewedByStructuralRule":  272
+                         },
+    "closedDecisions":  ["D0", "D2"],
+    "openDecisions":  ["D1", "D3", "D4", "D5", "D6", "D7"],
+    "blockedCriteria":  ["1.6 (database side)", "7.4 (database side)", "12.6"],
+    "knowledgeLog":  "source-state.md",
+    "files":  [
+                  "source-state.md",
+                  "requirements.md",
+                  "design.md",
+                  "tasks.md"
+              ]
+}

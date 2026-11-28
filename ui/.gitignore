@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+# Real source values for the local prototype. Never commit, never copy into public/ or out/.
+.local-data/
+__pycache__/

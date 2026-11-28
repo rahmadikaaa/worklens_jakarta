@@ -1,0 +1,345 @@
+{
+  "pbtResults": {
+    "1.4 Write property test for the creation flag in `tests/test_activity_detail.py`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795765989139
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement `get_activity_detail` in `workflow_db/queries.py`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763067579
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763074707
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763349644
+      }
+    ],
+    "1.2 Expose the route in `import_api`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763067983
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763423016
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763552224
+      }
+    ],
+    "2. Checkpoint - Ensure backend tests pass": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763068332
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766281396
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766540761
+      }
+    ],
+    "3.1 Add types and helpers to `ui/lib/workflows.ts` and the client call to `ui/lib/importApi.ts`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763068514
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763361306
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763418569
+      }
+    ],
+    "4.1 Create `ui/components/workflow/ActivityDetailView.tsx`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763068695
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763552747
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763621863
+      }
+    ],
+    "4.2 Add the review step to `ui/components/workflow/CreateWorkflowDialog.tsx`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763068868
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763624972
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795764914360
+      }
+    ],
+    "4.3 Write mocked end-to-end tests in `ui/tests/e2e/workflows.spec.ts`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763069045
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795764917308
+      },
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765403340
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765888753
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765893099
+      }
+    ],
+    "5.1 Run the full existing and new automated suites": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763069284
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766541370
+      },
+      {
+        "executionId": "ae2e0707-9ad5-4232-828e-6350187a3510",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766684755
+      },
+      {
+        "executionId": "ae2e0707-9ad5-4232-828e-6350187a3510",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767160698
+      }
+    ],
+    "5.2 Add a live end-to-end test in `ui/tests/e2e/workflows-live.spec.ts`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763069584
+      },
+      {
+        "executionId": "ae2e0707-9ad5-4232-828e-6350187a3510",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767161082
+      },
+      {
+        "executionId": "2e2a2646-0551-47e9-8984-2e1f06804026",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767370825
+      }
+    ],
+    "5.3 Record the verification run in `.kiro/specs/create-workflow-activity-detail/verification.md`": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763069845
+      }
+    ],
+    "6. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763070092
+      }
+    ],
+    "3. Add UI types and pure logic": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763418666
+      }
+    ],
+    "1. Add the read-only Activity Detail service": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795763552417
+      },
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767749997
+      }
+    ],
+    "4. Build the Activity Detail review step": [
+      {
+        "executionId": "0e482c22-cf9d-47da-8b5e-8a8ea41dc891",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765403721
+      },
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767840143
+      }
+    ],
+    "1.3 Write property test for the detail query in `tests/test_activity_detail.py`": [
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765893352
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765931345
+      }
+    ],
+    "1.4 Write property test for the creation flag in `tests/test_activity_detail.py`": [
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765931888
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765998507
+      }
+    ],
+    "1.5 Write property tests for creation rules in `tests/test_workflow_creation.py`": [
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795765999115
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766059795
+      }
+    ],
+    "1.6 Write property test for counters in `tests/test_workflow_api.py`": [
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766059293
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766125492
+      }
+    ],
+    "1.7 Write API tests for the detail route in `tests/test_workflow_api.py`": [
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766124818
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766173122
+      }
+    ],
+    "3.2 Write property test for link and blank classification in `ui/tests/unit/workflows.test.ts`": [
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766173771
+      },
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766276664
+      }
+    ],
+    "3.3 Write property test for owner handling and gating in `ui/tests/unit/workflows.test.ts`": [
+      {
+        "executionId": "5764b8d5-26a4-41e4-86ea-cb2b4f0f481a",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795766277451
+      }
+    ],
+    "1.7 Add a few focused backend tests": [
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767550071
+      },
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767749785
+      }
+    ],
+    "4.3 Add essential UI flow tests in `ui/tests/e2e/workflows.spec.ts`": [
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767757128
+      },
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767839856
+      }
+    ],
+    "5.1 Run the automated suites once": [
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767843488
+      },
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767940171
+      }
+    ],
+    "5. Verify once": [
+      {
+        "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
+        "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
+        "timestamp": 1795767941318
+      }
+    ]
+  }
+}

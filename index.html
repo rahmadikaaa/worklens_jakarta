@@ -1,0 +1,373 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Dashboard Workload SOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: header and filters, KPI strip, then a grid of cards. Every bar in a card shares one scale. */
+:root {
+  color-scheme: light;
+  --bg: #f6f6f3;
+  --card: #ffffff;
+  --fg: #151514;
+  --fg2: #55554f;
+  --fg3: #8a8a84;
+  --line: #e3e3de;
+  --track: #efefeb;
+  --s1: #2a78d6;   /* sebelum: categorical slot 1 (blue) */
+  --s2: #eb6834;   /* sesudah: categorical slot 2 (orange) */
+  --good: #0ca30c;
+  --focus: #2a78d6;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #131312;
+    --card: #1b1b1a;
+    --fg: #f0efec;
+    --fg2: #c3c2b7;
+    --fg3: #8f8e85;
+    --line: #2d2d2b;
+    --track: #262624;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --good: #0ca30c;
+    --focus: #3987e5;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131312;
+  --card: #1b1b1a;
+  --fg: #f0efec;
+  --fg2: #c3c2b7;
+  --fg3: #8f8e85;
+  --line: #2d2d2b;
+  --track: #262624;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --good: #0ca30c;
+  --focus: #3987e5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 24px 40px; display: grid; gap: 20px; }
+header { display: grid; gap: 6px; }
+h1 { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--fg2); margin: 0; max-width: 70ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 12px; color: var(--fg2); font-weight: 500; }
+select, button {
+  font: inherit; color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; max-width: 100%;
+}
+select:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button { cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--fg2); align-items: center; }
+.chip { display: inline-flex; gap: 6px; align-items: center; }
+.chip i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 4px; min-width: 0; }
+.kpi .k { font-size: 12px; color: var(--fg2); font-weight: 500; }
+.kpi .v { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.kpi .d { font-size: 12px; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.card h2 { font-size: 15px; font-weight: 600; margin: 0; }
+.card .hint { font-size: 12px; color: var(--fg3); margin: -8px 0 0; }
+.brow { display: grid; gap: 4px; padding: 4px 0; min-width: 0; }
+.blabel { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; min-width: 0; }
+.blabel .name { min-width: 0; overflow-wrap: anywhere; }
+.blabel .meta { color: var(--fg2); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 12px; }
+.track { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.track + .track { margin-top: 2px; }
+.track i { display: block; height: 100%; border-radius: 4px; background: var(--s1); }
+.track.wa i { background: var(--s2); }
+.bvals { font-size: 12px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.stack { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; }
+.stack span { display: block; height: 100%; min-width: 0; }
+.keys { display: grid; gap: 6px; font-size: 13px; }
+.keys div { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.keys .l { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.keys .l i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.keys .n { font-variant-numeric: tabular-nums; color: var(--fg2); white-space: nowrap; }
+.empty { color: var(--fg2); font-size: 13px; }
+.notes { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--fg2); font-size: 13px; }
+.notes b { color: var(--fg); font-weight: 600; }
+.fallback { display: none; padding: 16px; border: 1px dashed var(--line); border-radius: 12px; color: var(--fg2); }
+.fallback.show { display: block; }
+@media (max-width: 520px) {
+  h1 { font-size: 20px; }
+  .kpi .v { font-size: 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track i { transition: width .4s ease; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Dashboard Workload SOP</h1>
+    <p class="sub">Workload aktivitas per bulan sebelum dan sesudah improvement. Sumber: source_sop (version 1), 3.522 baris aktivitas.</p>
+  </header>
+
+  <div class="filters">
+    <div class="field"><label for="f-div">Divisi</label><select id="f-div"></select></div>
+    <div class="field"><label for="f-dept">Departemen</label><select id="f-dept"></select></div>
+    <button id="reset" type="button">Reset filter</button>
+  </div>
+
+  <div class="legend" aria-label="Keterangan warna">
+    <span class="chip"><i style="background:var(--s1)"></i>Sebelum improvement</span>
+    <span class="chip"><i style="background:var(--s2)"></i>Sesudah improvement (estimasi)</span>
+  </div>
+
+  <section class="kpis" aria-label="Ringkasan">
+    <div class="kpi"><span class="k">Aktivitas</span><span class="v" id="k-n">–</span><span class="d" id="k-n-d"></span></div>
+    <div class="kpi"><span class="k">Workload sebelum</span><span class="v" id="k-wl">–</span><span class="d">jam per bulan</span></div>
+    <div class="kpi"><span class="k">Workload sesudah</span><span class="v" id="k-wa">–</span><span class="d" id="k-wa-d">jam per bulan</span></div>
+    <div class="kpi"><span class="k">Estimasi penghematan</span><span class="v" id="k-sv">–</span><span class="d" id="k-sv-d"></span></div>
+  </section>
+
+  <div class="fallback" id="fallback">Data tidak bisa dimuat. Pastikan file sop_data.csv ikut terpublish bersama halaman ini.</div>
+
+  <div class="grid" id="grid">
+    <section class="card wide" aria-labelledby="h-prog">
+      <h2 id="h-prog">Progress assessment dan status</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px;">
+        <div class="brow">
+          <div class="blabel"><span class="name">Assessment selesai (Done)</span><span class="meta" id="as-meta"></span></div>
+          <div class="track"><i id="as-bar" style="width:0%"></i></div>
+        </div>
+        <div class="brow">
+          <div class="blabel"><span class="name">Status</span><span class="meta" id="st-meta"></span></div>
+          <div class="stack" id="st-stack"></div>
+          <div class="keys" id="st-keys" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-imp">
+      <h2 id="h-imp">Kategori improvement</h2>
+      <p class="hint">Dihitung dari workload per kategori</p>
+      <div id="imp"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-cat">
+      <h2 id="h-cat">Category Notes</h2>
+      <p class="hint">Hasil assessment per aktivitas</p>
+      <div id="cat"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-dept">
+      <h2 id="h-dept">Workload per departemen</h2>
+      <div id="dept"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-div">
+      <h2 id="h-div">Workload per divisi</h2>
+      <div id="div"></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="h-apps">
+      <h2 id="h-apps">10 aplikasi dengan workload terbesar</h2>
+      <p class="hint">Diurutkan dari workload sebelum improvement</p>
+      <div id="apps"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-type">
+      <h2 id="h-type">Tipe aktivitas (Type Activity 2)</h2>
+      <div id="type2"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-tools">
+      <h2 id="h-tools">Tools automation</h2>
+      <div id="tools"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-phase">
+      <h2 id="h-phase">Phase implementasi</h2>
+      <p class="hint">Jumlah aktivitas per phase</p>
+      <div id="phase"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-team">
+      <h2 id="h-team">Tim QC</h2>
+      <div id="team"></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="h-notes">
+      <h2 id="h-notes">Catatan data</h2>
+      <ul class="notes">
+        <li><b>Workload</b> sudah tersimpan di sumber dan cocok dengan rumus Number Activity × Durasi × Event per Month untuk semua baris yang lengkap. Dashboard memakai nilai tersimpan itu.</li>
+        <li><b>442 baris</b> tidak punya nilai Workload. Baris ini dihitung 0, jadi total sebenarnya bisa sedikit lebih besar.</li>
+        <li><b>Workload sesudah</b> adalah estimasi dari sumber, bukan hasil pengukuran.</li>
+        <li><b>Penulisan dirapikan:</b> Take Out, Takeout, dan take out dianggap satu nilai. Begitu juga To be automated, B-Corp Apriyanto, dan Monitoring &amp; Alerting. Sel kosong ditampilkan sebagai Kosong.</li>
+        <li><b>Durasi dan Event per Month</b> di sumber ada yang berupa teks (misalnya "30 menit", "30/31", "Quarterly"). Dashboard tidak memakai kolom ini langsung, jadi tidak memengaruhi angka.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = (n, d = 0) => Number(n).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (a, b) => (b ? (100 * a) / b : 0);
+const pf = (x) => nf(x, 1) + "%";
+
+let DATA = [];
+const state = { div: "", dept: "" };
+
+function parseCSV(text) {
+  const rows = [];
+  let cur = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { cur.push(field); field = ""; }
+    else if (c === "\n") { cur.push(field); rows.push(cur); cur = []; field = ""; }
+    else if (c !== "\r") field += c;
+  }
+  if (field.length || cur.length) { cur.push(field); rows.push(cur); }
+  const head = rows.shift();
+  return rows.filter((r) => r.length > 1).map((r) => {
+    const o = {};
+    head.forEach((h, i) => (o[h] = r[i] ?? ""));
+    o.wl = o.wl === "" ? 0 : Number(o.wl);
+    o.wa = o.wa === "" ? 0 : Number(o.wa);
+    return o;
+  });
+}
+
+function filtered() {
+  return DATA.filter((r) => (!state.div || r.div === state.div) && (!state.dept || r.dept === state.dept));
+}
+
+function group(rows, key, sortBy = "wl", limit = 0) {
+  const m = new Map();
+  for (const r of rows) {
+    const k = r[key] || "Kosong";
+    let g = m.get(k);
+    if (!g) { g = { label: k, n: 0, wl: 0, wa: 0 }; m.set(k, g); }
+    g.n++; g.wl += r.wl; g.wa += r.wa;
+  }
+  let arr = [...m.values()].sort((a, b) => b[sortBy] - a[sortBy] || b.n - a.n);
+  return limit ? arr.slice(0, limit) : arr;
+}
+
+// One shared scale per card. metric "wl" draws before and after bars; "n" draws a count bar.
+function barList(el, groups, metric = "wl") {
+  if (!groups.length) { el.innerHTML = '<p class="empty">Tidak ada data.</p>'; return; }
+  const max = Math.max(1, ...groups.map((g) => (metric === "n" ? g.n : g.wl)));
+  el.innerHTML = groups.map((g) => {
+    const tip = `${g.label}: ${nf(g.n)} aktivitas, sebelum ${nf(g.wl / 60, 1)} jam, sesudah ${nf(g.wa / 60, 1)} jam`;
+    if (metric === "n") {
+      return `<div class="brow" title="${esc(tip)}">
+        <div class="blabel"><span class="name">${esc(g.label)}</span><span class="meta">${nf(g.n)} aktivitas</span></div>
+        <div class="track"><i style="width:${(100 * g.n) / max}%"></i></div>
+      </div>`;
+    }
+    return `<div class="brow" title="${esc(tip)}">
+      <div class="blabel"><span class="name">${esc(g.label)}</span><span class="meta">${nf(g.n)} aktivitas</span></div>
+      <div class="track"><i style="width:${(100 * g.wl) / max}%"></i></div>
+      <div class="track wa"><i style="width:${(100 * g.wa) / max}%"></i></div>
+      <div class="bvals">${nf(g.wl / 60, 1)} → ${nf(g.wa / 60, 1)} jam/bulan</div>
+    </div>`;
+  }).join("");
+}
+
+function renderStatus(rows) {
+  const n = rows.length;
+  const seg = group(rows, "status", "n");
+  const colors = { DONE: "var(--good)", "Take Out": "var(--fg3)", Kosong: "var(--line)" };
+  $("#st-stack").innerHTML = seg.map((g) => `<span style="flex:${g.n};background:${colors[g.label] || "var(--line)"}" title="${esc(g.label)}: ${nf(g.n)}"></span>`).join("") || "";
+  $("#st-keys").innerHTML = seg.map((g) => `<div><span class="l"><i style="background:${colors[g.label] || "var(--line)"}"></i>${esc(g.label)}</span><span class="n">${nf(g.n)} · ${pf(pct(g.n, n))}</span></div>`).join("");
+  const done = rows.filter((r) => r.assess === "Done").length;
+  $("#as-meta").textContent = `${nf(done)} dari ${nf(n)} (${pf(pct(done, n))})`;
+  $("#as-bar").style.width = pct(done, n) + "%";
+  $("#st-meta").textContent = `${nf(n)} baris`;
+}
+
+function renderKPIs(rows) {
+  const n = rows.length;
+  const wl = rows.reduce((s, r) => s + r.wl, 0);
+  const wa = rows.reduce((s, r) => s + r.wa, 0);
+  const sv = wl - wa;
+  $("#k-n").textContent = nf(n);
+  $("#k-n-d").textContent = `${nf(rows.filter((r) => r.status === "DONE").length)} berstatus DONE`;
+  $("#k-wl").textContent = nf(wl / 60, 1);
+  $("#k-wa").textContent = nf(wa / 60, 1);
+  $("#k-wa-d").textContent = `${pf(pct(wa, wl))} dari sebelum`;
+  $("#k-sv").textContent = nf(sv / 60, 1);
+  $("#k-sv-d").textContent = `jam per bulan (${pf(pct(sv, wl))})`;
+}
+
+function render() {
+  const rows = filtered();
+  renderKPIs(rows);
+  renderStatus(rows);
+  barList($("#imp"), group(rows, "imp"));
+  barList($("#cat"), group(rows, "cat"));
+  barList($("#dept"), group(rows, "dept"));
+  barList($("#div"), group(rows, "div"));
+  barList($("#apps"), group(rows, "apps", "wl", 10));
+  barList($("#type2"), group(rows, "type2"));
+  barList($("#tools"), group(rows, "tools"));
+  barList($("#phase"), group(rows, "phase", "n"), "n");
+  barList($("#team"), group(rows, "team"));
+}
+
+function fillSelect(sel, values, label) {
+  sel.innerHTML = `<option value="">Semua ${label}</option>` + values.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+
+async function init() {
+  try {
+    const res = await fetch("sop_data.csv");
+    if (!res.ok) throw new Error(res.status);
+    DATA = parseCSV(await res.text());
+  } catch (e) {
+    $("#fallback").classList.add("show");
+    $("#grid").hidden = true;
+    return;
+  }
+  const uniq = (k) => [...new Set(DATA.map((r) => r[k]))].filter((v) => v && v !== "Kosong").sort();
+  fillSelect($("#f-div"), uniq("div"), "divisi");
+  fillSelect($("#f-dept"), uniq("dept"), "departemen");
+  $("#f-div").addEventListener("change", (e) => { state.div = e.target.value; render(); });
+  $("#f-dept").addEventListener("change", (e) => { state.dept = e.target.value; render(); });
+  $("#reset").addEventListener("click", () => {
+    state.div = ""; state.dept = "";
+    $("#f-div").value = ""; $("#f-dept").value = "";
+    render();
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>
+
+</body></html>

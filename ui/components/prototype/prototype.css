@@ -1,0 +1,34 @@
+/* PROTOTYPE ONLY. Scoped under .proto so no production page is affected. */
+.proto { min-width: 0; }
+.proto .board { max-width: 100%; }
+.proto .drawer { width: min(680px, 100%); }
+.proto .tablist { overflow-x: auto; }
+.proto .grid > .card { margin-top: 0; }
+.proto .grid + .card { margin-top: 12px; }
+.proto .tab { white-space: nowrap; }
+.proto-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.proto-steps { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.proto-steps .chip { font-size: 13px; padding: 5px 12px; }
+.proto-crumb { color: var(--muted); font-size: 13px; }
+.proto-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.proto-controls label { display: inline-flex; gap: 6px; align-items: center; }
+.proto-drawer-head { display: grid; gap: 4px; margin-bottom: 8px; }
+.proto-drawer-head .chips { margin: 0; }
+.proto-section { margin-top: 12px; }
+.proto-section h3 { margin-bottom: 6px; }
+.proto-form { display: grid; gap: 12px; margin-top: 8px; }
+.proto-form .field input, .proto-form .field select, .proto-form .field textarea { width: 100%; padding: 7px 10px; border-radius: 8px; }
+.proto-form .field input[readonly] { background: var(--bg); color: var(--neutral); }
+.proto-form .field [aria-invalid="true"] { border-color: var(--error); }
+.proto-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .proto-form-grid { grid-template-columns: 1fr; } }
+.proto-hint { font-size: 12px; color: var(--muted); }
+.proto-assume { font-size: 11px; color: var(--warning); background: var(--warning-bg); border-radius: 999px; padding: 1px 8px; margin-left: 6px; font-weight: 500; }
+.proto-empty { text-align: center; padding: 20px 12px; border: 1px dashed var(--border); border-radius: 12px; display: grid; gap: 8px; justify-items: center; }
+.proto-progress { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 12px; font-size: 12px; }
+.proto-progress li { padding: 3px 10px; border-radius: 999px; background: var(--neutral-bg); color: var(--neutral); }
+.proto-progress li.is-current { background: var(--navy); color: #fff; font-weight: 600; }
+.proto-progress li.is-done { background: var(--success-bg); color: var(--success); }
+.proto-new { outline: 2px solid var(--teal); outline-offset: 1px; }
+.proto-new-tag { font-size: 11px; background: var(--teal); color: #fff; border-radius: 999px; padding: 0 6px; justify-self: start; }
+.proto-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
