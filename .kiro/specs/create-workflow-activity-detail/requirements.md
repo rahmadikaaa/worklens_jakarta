@@ -55,7 +55,7 @@ Findings from the existing implementation that shape these requirements:
 3. THE Activity_Detail_View SHALL show each SOP_Reference value that is not blank, and SHALL display a `Link Confluence` or `Link IDP` value that is an http or https address as a link that opens in a new browser tab with `rel="noopener noreferrer"`, and SHALL display any other non-blank value as plain text.
 4. WHEN an Activity_Master value is blank, THE Activity_Detail_View SHALL display the existing "not available" marker for that value.
 5. THE Activity_Detail_Service SHALL read from the Activity_Master and the Workflow tables only and SHALL write nothing.
-$1
+6. IF the requested CONCAT matches no Activity, THEN THE Activity_Detail_Service SHALL return a not-found error and THE Activity_Detail_View SHALL show that error message.
 7. IF the `concat` request parameter is missing or longer than 1000 characters, THEN THE Activity_Detail_Service SHALL return an `invalid_request` error with status 400.
 8. IF the Workflow tables are not available, THEN THE Activity_Detail_Service SHALL return the existing `workflow_not_ready` error with status 503 and THE Activity_Detail_View SHALL show that error message.
 9. WHEN a detail response arrives after the user has closed the Activity_Detail_View or opened a different Activity, THE Activity_Detail_View SHALL ignore that response.
@@ -85,7 +85,7 @@ $1
 4. THE Activity_Detail_View SHALL keep the optional Owner field with the existing limit of 255 characters and SHALL send the Owner with the creation request only when it is not blank.
 5. THE Activity_Detail_View SHALL show the Stage name of the Initial_Stage and the Status name "Not Started" as the starting values of the new Workflow.
 6. WHILE the Owner exceeds 255 characters, THE Activity_Detail_View SHALL disable the confirmation button and show the Owner length message.
-$1
+7. WHEN the user opens a different Activity, THE Activity_Detail_View SHALL reset the Owner field and any earlier error.
 8. WHILE the Activity detail is loading or has failed to load, or the Stage and Status options are not loaded, THE Activity_Detail_View SHALL keep the confirmation button disabled.
 
 ### Requirement 5: Apply existing creation rules
