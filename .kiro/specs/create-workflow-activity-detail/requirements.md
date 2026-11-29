@@ -39,7 +39,7 @@ Findings from the existing implementation that shape these requirements:
 #### Acceptance Criteria
 
 1. WHEN a user selects Create Workflow on a row of the Eligible_Activities_Card, THE Workflows_Page SHALL open the Activity_Detail_View for that row's Activity without creating a Workflow.
-2. WHEN a user selects the general Create Workflow button above the Workflow_List, THE Workflows_Page SHALL let the user pick an Eligible Activity and SHALL then open the Activity_Detail_View for the picked Activity without creating a Workflow.
+2. WHEN a user selects the general Create Workflow button above the Workflow_List, THE Workflows_Page SHALL let the user pick an Eligible Activity, SHALL offer a Review Activity button, and SHALL open the Activity_Detail_View for the picked Activity only after that button is selected, so that picking an Activity creates no Workflow.
 3. WHILE the Activity_Detail_View is open, THE Workflows_Page SHALL keep the existing page layout, the Workflow_List and the Eligible_Activities_Card visible behind the view.
 4. WHEN a user closes the Activity_Detail_View without confirming, THE Workflows_Page SHALL leave the Workflow_List, the Eligible_Counters and the database unchanged.
 5. WHILE the Initial_Stage is not configured, THE Workflows_Page SHALL keep every Create Workflow button disabled and SHALL show the existing unavailable message.
@@ -52,10 +52,13 @@ Findings from the existing implementation that shape these requirements:
 
 1. WHEN the Activity_Detail_View opens, THE Activity_Detail_Service SHALL return the Activity title, taken from the `ACTIVITY NAME` value of the Activity_Master.
 2. WHEN the Activity_Detail_View opens, THE Activity_Detail_View SHALL display the Activity title, the Activity_Metadata, the SOP_References and one not-documented message each for the description, the procedural steps and the workflow diagram.
-3. THE Activity_Detail_View SHALL show each SOP_Reference value that is not blank, and SHALL display a `Link Confluence` or `Link IDP` value that is an http or https address as a link that opens in a new browser tab.
+3. THE Activity_Detail_View SHALL show each SOP_Reference value that is not blank, and SHALL display a `Link Confluence` or `Link IDP` value that is an http or https address as a link that opens in a new browser tab with `rel="noopener noreferrer"`, and SHALL display any other non-blank value as plain text.
 4. WHEN an Activity_Master value is blank, THE Activity_Detail_View SHALL display the existing "not available" marker for that value.
 5. THE Activity_Detail_Service SHALL read from the Activity_Master and the Workflow tables only and SHALL write nothing.
-6. IF the requested CONCAT matches no Activity, THEN THE Activity_Detail_Service SHALL return a not-found error and THE Activity_Detail_View SHALL show that error message.
+$1
+7. IF the `concat` request parameter is missing or longer than 1000 characters, THEN THE Activity_Detail_Service SHALL return an `invalid_request` error with status 400.
+8. IF the Workflow tables are not available, THEN THE Activity_Detail_Service SHALL return the existing `workflow_not_ready` error with status 503 and THE Activity_Detail_View SHALL show that error message.
+9. WHEN a detail response arrives after the user has closed the Activity_Detail_View or opened a different Activity, THE Activity_Detail_View SHALL ignore that response.
 
 ### Requirement 3: Show only documented content
 
@@ -82,7 +85,8 @@ Findings from the existing implementation that shape these requirements:
 4. THE Activity_Detail_View SHALL keep the optional Owner field with the existing limit of 255 characters and SHALL send the Owner with the creation request only when it is not blank.
 5. THE Activity_Detail_View SHALL show the Stage name of the Initial_Stage and the Status name "Not Started" as the starting values of the new Workflow.
 6. WHILE the Owner exceeds 255 characters, THE Activity_Detail_View SHALL disable the confirmation button and show the Owner length message.
-7. WHEN the user opens a different Activity, THE Activity_Detail_View SHALL reset the Owner field and any earlier error.
+$1
+8. WHILE the Activity detail is loading or has failed to load, or the Stage and Status options are not loaded, THE Activity_Detail_View SHALL keep the confirmation button disabled.
 
 ### Requirement 5: Apply existing creation rules
 
@@ -98,7 +102,7 @@ Findings from the existing implementation that shape these requirements:
 6. IF the Activity already has a Workflow, THEN THE Activity_Detail_View SHALL show the refusal message with an Open Workflow button for the existing Workflow.
 7. IF the Activity is not eligible, THEN THE Activity_Detail_View SHALL show the refusal message and SHALL keep the confirmation button disabled.
 8. IF the Initial_Stage is not configured, THEN THE Activity_Detail_View SHALL show the existing "no active initial Stage" message and SHALL keep the confirmation button disabled.
-9. WHEN the Activity_Detail_Service returns the Activity, THE Activity_Detail_Service SHALL include a flag that states whether creation is currently allowed and, when it is not, the reason.
+9. WHEN the Activity_Detail_Service returns the Activity, THE Activity_Detail_Service SHALL include a flag that states whether creation is currently allowed and, when it is not, the reason and a reason code (`activity_not_eligible`, `workflow_exists` or `initial_stage_not_configured`) equal to the code the Workflow_Service returns for the same refusal, and SHALL include the id of the existing Workflow when one exists.
 10. THE Workflow_Service SHALL apply the Eligibility_Rules itself on every creation request regardless of the flag returned by the Activity_Detail_Service.
 
 ### Requirement 6: Reflect creation in the Workflow record, not in History
@@ -141,5 +145,5 @@ Findings from the existing implementation that shape these requirements:
 3. THE Activity_Detail_Service SHALL be exposed through the existing import API server as one new read-only GET route.
 4. THE implementation SHALL add no new runtime dependency to the Python service or to the UI package.
 5. THE implementation SHALL leave the Assessment, Source Data, Import, Overview and Lifecycle pages and their tests unchanged.
-6. THE implementation SHALL include automated tests for the Activity_Detail_Service, the unchanged History row count after creation, the Activity_Detail_View and the end-to-end flow, and a recorded verification run.
-7. THE verification SHALL run against a temporary copy of the database and SHALL leave `data/worklens.db` unmodified.
+6. THE implementation SHALL include a few focused example-based automated tests, reusing the existing suites, for the Activity_Detail_Service (including input validation and the not-ready error), the creation rules, the unchanged History row count after creation, the UI helper logic and the Activity_Detail_View flow, and SHALL run the suites once and report the commands and results in the final summary.
+7. THE tests and the verification run SHALL use a temporary copy of the database and SHALL leave `data/worklens.db` unmodified.

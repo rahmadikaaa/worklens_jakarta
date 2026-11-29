@@ -117,64 +117,21 @@ No table or column is added, changed or rebuilt. `activity_documentation` is not
 
 ## Testing Strategy
 
-Dual approach. The repository uses `unittest` (Python) and `vitest` plus Playwright (UI) and has no property-testing library. Adding one would break Requirement 8.4, so property tests use seeded `random` generators with at least 100 iterations per property, with a fixed seed printed on failure.
+Risk-based and small. The repository uses `unittest` (Python) and `vitest` plus Playwright (UI). No property-based tests, no randomized tests, no live E2E, no new library and no verification file.
 
-- Python unit and property tests: `tests/test_activity_detail.py` (new), `tests/test_workflow_creation.py` and `tests/test_workflow_api.py` (extended).
-- UI unit and property tests: `ui/tests/unit/workflows.test.ts` (extended).
-- E2E: `ui/tests/e2e/workflows.spec.ts` (extended, mocked client as the existing specs do) and `ui/tests/e2e/workflows-live.spec.ts` (extended, temporary database with an initial Stage configured).
-- All verification uses a temporary copy of the database. The live `data/worklens.db` is never opened for writing. It has no Stage rows, so live creation is not exercised there.
-- Existing suites for other pages must stay green.
+- Python: existing example tests in `tests/test_activity_detail.py`, `tests/test_workflow_creation.py` and `tests/test_workflow_api.py` cover the Activity Detail data, the unknown-Activity 404, input validation, the 503 not-ready error, the creation flag per outcome, creation rules, duplicate and ineligible refusal, counters and the unchanged `workflow_history` row count. Add a case only when a rule has none.
+- UI unit: `ui/tests/unit/workflows.test.ts` covers `linkKind`, `createBody` and `canConfirmCreate`.
+- UI flow: `ui/tests/e2e/workflows.spec.ts` (mocked client) covers opening the Activity Detail with no POST before confirmation, confirm, cancel and duplicate refusal. Two cases are added: a detail load error keeps the confirmation disabled, and a stale detail response is ignored.
+- Real service: the existing `ui/tests/e2e/workflows-live.spec.ts` already creates a Workflow from an Eligible Activities row against a temporary database. It is not extended.
+- Verification: run the suites once (`python -m unittest discover -s tests`; in `ui/`: `npm run typecheck`, `npm test`, `npm run build`, `npm run e2e`). Report commands and results in the final summary. `data/worklens.db` is never opened for writing.
 
-Tag format for property tests: `Feature: create-workflow-activity-detail, Property N: <text>`.
+## Behaviours to hold
 
-## Correctness Properties
+These guide the example tests above. They are not separate property tests.
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
-
-### Property 1: Detail read is pure and faithful
-
-For any database state and any Activity CONCAT, calling `get_activity_detail` leaves every table byte-for-byte unchanged, and for an existing Activity returns a title equal to its stored `ACTIVITY NAME` and metadata and SOP values equal to the stored columns, with no description, steps or diagram.
-
-**Validates: Requirements 1.4, 2.1, 2.5, 3.5**
-
-### Property 2: Link and blank classification
-
-For any string, `linkKind` returns `"link"` exactly when the trimmed string is a single http or https address without whitespace, `"blank"` exactly when the trimmed string is empty (or the value is null or undefined), and `"text"` otherwise.
-
-**Validates: Requirements 2.3, 2.4, 3.4**
-
-### Property 3: Owner handling and confirmation gating
-
-For any owner string, `createBody` includes `owner` exactly when the trimmed owner is non-empty, and `canConfirmCreate` is false whenever the owner is longer than 255 characters, a request is in progress, the detail is not loaded, `creation.allowed` is false, or the initial Stage is not ready.
-
-**Validates: Requirements 4.4, 4.6, 5.7, 5.8**
-
-### Property 4: Creation flag matches the real outcome
-
-For any Activity (random Category Notes casing and spacing, with or without a Workflow, with or without an active initial Stage), `creation.allowed` from `get_activity_detail` is true exactly when `create_workflow` on a copy of the database succeeds, and a refused creation raises the error whose code equals `creation.reason_code`.
-
-**Validates: Requirements 5.1, 5.2, 5.3, 5.9, 5.10**
-
-### Property 5: At most one Workflow per Activity
-
-For any Activity and any number of repeated creation attempts, exactly one Workflow row exists for it afterward, and every attempt after the first is refused with `workflow_exists`.
-
-**Validates: Requirements 5.4, 5.5, 5.6**
-
-### Property 6: Creation records the start in the Workflow row and writes no History
-
-For any eligible Activity and any valid owner or none, after `create_workflow` returns, the Workflow row holds a creation time, the initial Stage, Status `NOT_STARTED` and the owner, and the `workflow_history` row count equals the count before the call.
-
-**Validates: Requirements 6.1, 6.2, 6.3, 6.4**
-
-### Property 7: Counters after creation
-
-For any database with N Workflows, E eligible Activities and W of them with a Workflow, a successful creation leaves the Workflow total at N+1, "Without a Workflow" at E-W-1, "With a Workflow" at W+1, the eligible total at E, and the Activity absent from the picker list and from the "without" filter and present with its Workflow in the unfiltered list.
-
-**Validates: Requirements 7.2, 7.3, 7.4, 7.6**
-
-### Property 8: Refused creation changes nothing
-
-For any creation request that is refused (unknown CONCAT, ineligible, duplicate, owner invalid, no initial Stage), every table is identical before and after the request.
-
-**Validates: Requirements 5.1, 5.2, 5.3, 7.8**
+- `get_activity_detail` writes nothing and returns stored values only, with no description, steps or diagram.
+- `creation.allowed` agrees with whether `create_workflow` succeeds, and `reason_code` matches the refusal code. `create_workflow` re-checks every rule, so the flag is advisory.
+- At most one Workflow exists per Activity. Later attempts are refused with `workflow_exists`.
+- Creation stores creation time, initial Stage, Status `NOT_STARTED` and owner in the Workflow row, and writes no History row.
+- After creation the Workflow total is one higher, "Without a Workflow" one lower, "With a Workflow" one higher, and the eligible total is unchanged.
+- A refused creation leaves the database unchanged.
