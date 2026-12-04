@@ -145,8 +145,21 @@ export function isFiltered(query: AssessmentsQuery): boolean {
 }
 
 /** The Assessment Detail page for an Activity. CONCAT is arbitrary text, so it travels as an encoded query value. */
-export function detailHref(activityConcat: string): string {
-  return `/assessment/detail/?activity=${encodeURIComponent(activityConcat)}`;
+export function detailHref(activityConcat: string, from?: DetailOrigin): string {
+  const base = `/assessment/detail/?activity=${encodeURIComponent(activityConcat)}`;
+  return from === "tba" ? `${base}&from=tba` : base;
+}
+
+/** Where the detail page was opened from. Only "tba" (To Be Automated) changes the page; anything else is the Assessment List. */
+export type DetailOrigin = "tba";
+export function parseOrigin(value: string | null): DetailOrigin | undefined {
+  return value === "tba" ? "tba" : undefined;
+}
+/** The link back to where the user came from. */
+export function backTarget(from: DetailOrigin | undefined): { href: string; label: string } {
+  return from === "tba"
+    ? { href: "/lifecycle-pipeline/", label: "To Be Automated" }
+    : { href: "/assessment/", label: "Assessment List" };
 }
 
 /** The list keeps its search, filters, sort and page while the user visits a detail page and comes back. */

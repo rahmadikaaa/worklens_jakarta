@@ -38,6 +38,7 @@
     "closedDecisions":  ["D0", "D2"],
     "openDecisions":  ["D1", "D3", "D4", "D5", "D6", "D7"],
     "blockedCriteria":  ["1.6 (database side)", "7.4 (database side)", "12.6"],
+    "partB":  {"status": "proposed", "requirements": "15-23", "openDecisions": ["D8","D9","D10","D11","D12","D13","D14","D15"], "tasks": "not written"},
     "knowledgeLog":  "source-state.md",
     "files":  [
                   "source-state.md",

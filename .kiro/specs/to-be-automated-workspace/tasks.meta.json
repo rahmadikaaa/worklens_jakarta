@@ -1,0 +1,511 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add `type_activity` and `by_type` to `list_eligible_overview` in `workflow_db/queries.py`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960688386
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960696566
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961010031
+      }
+    ],
+    "1.2 Read the new parameters in `import_api/workflow_api.py::eligible_overview`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960688586
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961013113
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961158727
+      }
+    ],
+    "2.1 Add cases to `tests/test_workflow_api.py` or `tests/test_workflow_db.py`, reusing their fixtures": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960688716
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961162054
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961371143
+      }
+    ],
+    "2.2 Add a read-only check": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960688813
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961378789
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961403329
+      }
+    ],
+    "2.3 Checkpoint: run `python -m unittest discover -s tests`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960688897
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961406613
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961531999
+      }
+    ],
+    "3.1 Update `ui/lib/workflows.ts`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689016
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961535187
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961576876
+      }
+    ],
+    "3.2 Update the existing mock responses that type-check against these interfaces (for example in `ui/tests/e2e/workflows.spec.ts` helpers) only if `npm run typecheck` fails": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689119
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961581813
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961604398
+      }
+    ],
+    "4.1 Create `ui/components/tba/TbaWorkspace.tsx` (List, toolbar, summary, states)": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689214
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961607734
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961673890
+      }
+    ],
+    "4.2 Add Board View to the same component": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689304
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961676995
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961736442
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961846761
+      },
+      {
+        "executionId": "201789e5-bfe0-4a40-9cb5-c15549930bee",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795963016724
+      },
+      {
+        "executionId": "201789e5-bfe0-4a40-9cb5-c15549930bee",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795963126448
+      }
+    ],
+    "4.3 Open the existing Activity detail from a row or card": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689401
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961739691
+      },
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961846978
+      },
+      {
+        "executionId": "201789e5-bfe0-4a40-9cb5-c15549930bee",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795963126678
+      },
+      {
+        "executionId": "201789e5-bfe0-4a40-9cb5-c15549930bee",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795963264955
+      }
+    ],
+    "5.1 Render `<TbaWorkspace />` in `ui/app/lifecycle-pipeline/page.tsx`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689588
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965471646
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965506109
+      }
+    ],
+    "5.2 Update the `lifecycle-pipeline` entry in `ui/lib/nav.ts`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689698
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965506707
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965551029
+      }
+    ],
+    "5.3 Checkpoint: run `npm run typecheck` and `npm run build` in `ui/`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689827
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965551273
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965602493
+      }
+    ],
+    "6.1 Unit tests (new file, for example `ui/tests/unit/tba-workspace.test.ts`)": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960689935
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795964944534
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965021443
+      }
+    ],
+    "6.2 E2E spec with a mocked API (new file, pattern of `workflows.spec.ts`)": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690038
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965603119
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965804809
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795967747520
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795967965024
+      }
+    ],
+    "6.3 E2E spec against a database copy (new file, pattern of `explorer-live.spec.ts`)": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690132
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965805508
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965955783
+      }
+    ],
+    "7.1 Update `ui/tests/unit/nav.test.ts` (line 88 expects `kind` `demo`) to expect `functional` and `live_read` for `lifecycle-pipeline`.": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690262
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965956317
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795966038648
+      }
+    ],
+    "7.2 Update `ui/tests/e2e/lifecycle.spec.ts`, which asserts mock content at `/lifecycle-pipeline/`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690369
+      },
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795966039597
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795967965202
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795968025254
+      }
+    ],
+    "8.1 Run the full suites on the final state": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690486
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795968025652
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795968320827
+      }
+    ],
+    "8.2 Confirm read-only behavior on the live database": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690618
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795968321364
+      },
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969102237
+      }
+    ],
+    "8.3 Checkpoint: ask the owner to review the result before status documentation.": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690748
+      },
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969433400
+      }
+    ],
+    "9.1 Update `docs/IMPLEMENTATION_STATUS.md`": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690871
+      },
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969438509
+      },
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969476676
+      }
+    ],
+    "9.2 Update `.kiro/steering/worklens-context.md` pages list": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960690988
+      },
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969477528
+      },
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969496828
+      }
+    ],
+    "9.3 Final report in Show Me style (`.agents/skills/show-me/SKILL.md`)": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795960691086
+      },
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969497610
+      },
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969501107
+      }
+    ],
+    "1. Extend the read-only service (backend)": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961158957
+      }
+    ],
+    "2. Backend tests (synthetic temporary database)": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961532137
+      }
+    ],
+    "3. UI types and query string": [
+      {
+        "executionId": "365e5098-a82f-4afb-acee-fe42bb765042",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795961604618
+      }
+    ],
+    "4. Workspace component": [
+      {
+        "executionId": "201789e5-bfe0-4a40-9cb5-c15549930bee",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795963265125
+      }
+    ],
+    "5. Page and navigation": [
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965602703
+      }
+    ],
+    "6. UI tests": [
+      {
+        "executionId": "cda9e5c4-c5ee-41ef-8e89-83c6d9949e2b",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795965955955
+      }
+    ],
+    "7. Existing tests that name the old entry (**needs your approval before editing, G1**)": [
+      {
+        "executionId": "54b8f9c3-2c18-497e-95ad-6c60da7df9a2",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795968025386
+      }
+    ],
+    "8. Verification": [
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969433641
+      }
+    ],
+    "9. Status documentation": [
+      {
+        "executionId": "294ec9e5-38bd-4a6d-b55d-446b6bbe8bfd",
+        "chatSessionId": "sess_8aff234e-4a7a-42ab-8e54-ec0c297ecbe5",
+        "timestamp": 1795969501209
+      }
+    ]
+  }
+}

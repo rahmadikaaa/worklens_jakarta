@@ -111,12 +111,15 @@ export interface EligibleResponse {
 }
 /** One eligible Activity (Category Notes = To Be Automated) with its Workflow, if it has one. Read from the Activity Master. */
 export interface EligibleOverviewRow {
+  /** Numeric Activity Master record id. Opens the Activity Explorer detail. */
+  id: number;
   activity_concat: string;
   activity_name: string;
   div: string;
   dept: string;
   apps: string;
   category_notes: string;
+  type_activity: string | null; // stored TYPE ACTIVITY, unchanged
   workflow_id: number | null;
   stage_code: string | null;
   stage_name: string | null;
@@ -127,17 +130,31 @@ export type WorkflowPresence = "" | "with" | "without";
 export interface EligibleOverviewQuery {
   q: string;
   workflow: WorkflowPresence;
+  /** undefined = no type filter, null = the blank (Uncategorized) group, string = that exact value. */
+  typeActivity?: string | null;
   limit: number;
   offset: number;
+}
+export interface EligibleTypeGroup {
+  value: string | null; // null = blank group
+  count: number;
 }
 export interface EligibleOverviewResponse {
   total: number; // every eligible Activity
   with_workflow: number;
   without_workflow: number;
   filtered: number; // matching the search and the Workflow filter
+  by_type: EligibleTypeGroup[];
   limit: number;
   offset: number;
   items: EligibleOverviewRow[];
+}
+
+export const UNCATEGORIZED_LABEL = "Uncategorized";
+
+/** Label for a TYPE ACTIVITY group. The blank group (null) is Uncategorized; any other value is shown as stored. */
+export function typeGroupLabel(value: string | null): string {
+  return value === null ? UNCATEGORIZED_LABEL : value;
 }
 export const ELIGIBLE_OVERVIEW_PAGE_SIZE = 25;
 export const initialEligibleOverviewQuery: EligibleOverviewQuery = { q: "", workflow: "", limit: ELIGIBLE_OVERVIEW_PAGE_SIZE, offset: 0 };
@@ -148,6 +165,8 @@ export function eligibleOverviewQueryString(query: EligibleOverviewQuery): strin
   p.set("offset", String(query.offset));
   if (query.q.trim()) p.set("q", query.q.trim());
   if (query.workflow) p.set("workflow", query.workflow);
+  if (query.typeActivity === null) p.set("type_blank", "1");
+  else if (query.typeActivity !== undefined) p.set("type_activity", query.typeActivity);
   return p.toString();
 }
 

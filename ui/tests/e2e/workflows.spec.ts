@@ -745,3 +745,48 @@ test("confirming creates one Workflow, updates the counters and opens it with St
   await expect(eligibleRow(page, "act-7")).toContainText("Workflow 2");
 });
 
+
+test("a detail load error shows the message and keeps the confirmation disabled", async ({ page }) => {
+  const w = makeWorld();
+  await mockApi(page, w);
+  await page.route(`${API}/api/activity-detail**`, (route) =>
+    route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: { code: "internal_error", message: "Activity detail could not be loaded." } }) }),
+  );
+  await page.goto("/workflows/");
+  await eligibleCard(page).getByRole("button", { name: "Create Workflow for Activity 3", exact: true }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Activity detail could not be loaded." })).toBeVisible();
+  await expect(page.getByTestId("activity-detail")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Create Workflow", exact: true })).toBeDisabled();
+  expect(postsToCreate(w)).toHaveLength(0);
+});
+
+test("a detail response that arrives after another Activity was opened is ignored", async ({ page }) => {
+  const w = makeWorld();
+  await mockApi(page, w);
+  let release!: () => void;
+  const gate = new Promise<void>((r) => (release = r));
+  let held = false;
+  await page.route(`${API}/api/activity-detail**`, async (route) => {
+    if (new URL(route.request().url()).searchParams.get("concat") !== "act-2") return route.fallback();
+    held = true;
+    await gate; // Activity 2 answers only after Activity 3 is on screen
+    return route.fallback();
+  });
+  await page.goto("/workflows/");
+  await page.getByRole("button", { name: "Create Workflow", exact: true }).click();
+  await page.getByRole("radio", { name: "Select Activity 2", exact: true }).check();
+  await page.getByRole("button", { name: "Review Activity", exact: true }).click();
+  await expect.poll(() => held).toBe(true);
+  await page.getByRole("button", { name: "Back to list", exact: true }).click();
+  await page.getByRole("radio", { name: "Select Activity 3", exact: true }).check();
+  await page.getByRole("button", { name: "Review Activity", exact: true }).click();
+  const detail = page.getByTestId("activity-detail");
+  await expect(detail).toContainText("Activity 3");
+  release();
+  await page.waitForTimeout(300); // let the late Activity 2 response arrive
+  await expect(detail).toContainText("Activity 3");
+  await expect(detail).not.toContainText("Activity 2");
+  await page.getByRole("button", { name: "Create Workflow", exact: true }).click();
+  await expect.poll(() => postsToCreate(w).length).toBe(1);
+  expect(postsToCreate(w)[0]!.body).toEqual({ activity_concat: "act-3" });
+});

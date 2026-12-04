@@ -27,6 +27,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 from record_id import SOURCE_COLUMNS, RecordIdError
+from record_id.store import NonActivityRow
 
 IGNORED_COLUMN = "id"
 DEFAULT_START_ROW = 2
@@ -182,6 +183,48 @@ def inspect_sheets(path: str | Path) -> list[SheetInfo]:
         raise
     except Exception as error:
         raise InvalidExcelError(f"cannot read workbook: {type(error).__name__}: {error}") from error
+
+def scan_nonactivity_rows(path: str | Path, sheet: str | None = None) -> tuple[NonActivityRow, ...]:
+    """Scan every row of the sheet (not only the import range) for Non_Activity_Rows. Read-only.
+
+    A Non_Activity_Row has no CONCAT (blank after trimming) and at least one non-blank value in the header
+    columns. Class `link_only` when `Link Confluence` is its only value, otherwise `other`. Only the header
+    columns are read, so the Pivot_Area to the right is never touched. Cells keep their original text form
+    (same conversion as the parser); only non-empty cells are kept.
+    """
+    path = Path(path)
+    if path.suffix.lower() != ".xlsx" or not path.is_file():
+        raise InvalidExcelError("only existing .xlsx files are accepted")
+    _check_package(path)
+    try:
+        wb = load_workbook(path, read_only=True, data_only=True)
+        try:
+            name = _pick_sheet(list(wb.sheetnames), sheet)
+            ws = wb[name]
+            ws.reset_dimensions()
+            header, keep, _ = _resolve_header(ws)
+            names = [header[i] for i in keep]
+            concat_at = names.index("CONCAT")
+            link_at = names.index("Link Confluence")
+            found: list[NonActivityRow] = []
+            for excel_row, raw in enumerate(ws.iter_rows(min_row=2, max_col=len(header), values_only=True), start=2):
+                padded = list(raw) + [None] * (len(header) - len(raw))
+                texts = [_to_text(padded[i])[0] for i in keep]
+                if texts[concat_at].strip() != "":
+                    continue
+                filled = [i for i, t in enumerate(texts) if t.strip() != ""]
+                if not filled:
+                    continue
+                row_class = "link_only" if filled == [link_at] else "other"
+                found.append(NonActivityRow(excel_row, row_class, {names[i]: texts[i] for i in filled}))
+            return tuple(found)
+        finally:
+            wb.close()
+    except RecordIdError:
+        raise
+    except Exception as error:
+        raise InvalidExcelError(f"cannot read workbook: {type(error).__name__}: {error}") from error
+
 
 def _parse(path: Path, sheet: str | None, start_row: int, end_row: int) -> ParsedSheet:
     values_wb = load_workbook(path, read_only=True, data_only=True)

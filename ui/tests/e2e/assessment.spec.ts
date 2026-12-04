@@ -225,6 +225,22 @@ test("clicking an Activity row opens its detail page, with Activity data from th
   expect(w.requests.some((r) => r.method === "POST")).toBe(false); // opening a row does not write anything
 });
 
+test("opened from To Be Automated: Back goes to To Be Automated, a draft is saved and restored, and an unknown origin falls back to the list", async ({ page }) => {
+  const w = makeWorld();
+  await mockApi(page, w);
+  await page.goto("/assessment/detail/?activity=act-4&from=tba");
+  await expect(page.getByRole("link", { name: "← To Be Automated" })).toHaveAttribute("href", "/lifecycle-pipeline/");
+  await page.getByRole("button", { name: "Start Assessment" }).click();
+  await page.getByRole("textbox", { name: "Notes", exact: true }).fill("draft from TBA");
+  await page.getByRole("button", { name: "Save notes" }).click();
+  await expect(page.getByText("Notes saved.")).toBeVisible();
+  expect(w.records["act-4"]).toMatchObject({ status: "IN_PROGRESS", notes: "draft from TBA" });
+  await page.goto("/assessment/detail/?activity=act-4&from=tba"); // reopen
+  await expect(page.getByRole("textbox", { name: "Notes", exact: true })).toHaveValue("draft from TBA");
+  await expect(page.getByTestId("assessment-status")).toContainText("In Progress");
+  await page.goto("/assessment/detail/?activity=act-4&from=elsewhere");
+  await expect(page.getByRole("link", { name: "← Assessment List" })).toHaveAttribute("href", "/assessment/");
+});
 test("Continue: notes are saved, kept after a reload, and completing is confirmed and final", async ({ page }) => {
   const w = makeWorld();
   addRecord(w, "act-3");

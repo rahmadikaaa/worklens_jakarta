@@ -217,6 +217,11 @@
         "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
         "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
         "timestamp": 1795767840143
+      },
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795931087407
       }
     ],
     "1.3 Write property test for the detail query in `tests/test_activity_detail.py`": [
@@ -332,6 +337,21 @@
         "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
         "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
         "timestamp": 1795767940171
+      },
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795930923369
+      },
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795931090082
+      },
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795931526142
       }
     ],
     "5. Verify once": [
@@ -339,6 +359,28 @@
         "executionId": "1bfe64ae-41a4-4b11-94eb-4cfe2f797082",
         "chatSessionId": "sess_23e1359f-a8e1-4891-8300-b907901ec310",
         "timestamp": 1795767941318
+      },
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795931526694
+      }
+    ],
+    "4.4 Add two mocked UI cases in `ui/tests/e2e/workflows.spec.ts`": [
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795930923190
+      },
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795930928759
+      },
+      {
+        "executionId": "368bbdbd-5446-4810-a40c-be5d4325015e",
+        "chatSessionId": "sess_a761a998-4ec3-4495-ae21-3e07ed57d4ed",
+        "timestamp": 1795931087077
       }
     ]
   }

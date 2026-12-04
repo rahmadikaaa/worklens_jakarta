@@ -1,4 +1,4 @@
-﻿# Requirements Reconciliation — Q1 to Q51
+# Requirements Reconciliation — Q1 to Q51
 
 Status: **Reconciliation, not a decision record.** The reference document (`Workload_Enrichment_Tanya_Jawab_Q1-Q51`) describes itself as "Rekaman jawaban pengguna; bukan spesifikasi final" and says gaps must not be filled with assumptions. Its answers are therefore recorded here as **owner-stated requirements (reference)**. They become **Confirmed** only when the owner approves them in a decision record (Q-R1).
 
@@ -182,6 +182,9 @@ The 252 blank `Improvement Category` rows equal the size of the unreviewed range
 | Q-R23 | Placement of the L1 assessment, review and follow-up behavior: WorkLens application services (Proposed, `ARCHITECTURE.md` §3.3), the shared Assessment Engine, or a fifth WorkLens module (would amend the locked list)? |
 | Q-R24 | Activity identity across workbook versions: what stable key (if any) lets L1 data follow an activity when a new workbook version is imported? `CONCAT` is unique in the pinned version but is a formula |
 | Q-R25 | Effective-value semantics: show L1 values over workbook values (Proposed), seed the L1 layer from workbook values, or show both without precedence? Depends on Q-R13 |
+| Q-R26 | Are Durasi (Menit) and Event Per Month measured, estimated or provided by SMEs, and what period does Event Per Month cover? (from the 28 Nov data dictionary) |
+| Q-R27 | What do the labels and columns first seen in later files mean: No Activity in Category Notes, 
+ew additional note (replacing Assessment Status in the 28 Nov report), Link IDP, Prerequisite? Is the 28 Nov file's missing Assessment Status intended? |
 
 Business questions Q-B1 to Q-B12 remain in `DECISIONS/0003-open-questions.md` with their status updated to show which Q-answers address them.
 

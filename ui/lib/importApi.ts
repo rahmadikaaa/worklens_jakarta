@@ -24,6 +24,8 @@ import type {
   SaveAssessmentInput,
 } from "./assessments";
 import { assessmentsQueryString } from "./assessments";
+import type { ExplorerQuery } from "./explorer";
+import { toParams } from "./explorer";
 import { createBody, eligibleOverviewQueryString, eligibleQueryString, workflowsQueryString } from "./workflows";
 
 export type ValidationStatus = "PASS" | "WARNING" | "BLOCKED";
@@ -173,6 +175,63 @@ export function recordsQueryString(query: RecordsQuery): string {
   p.set("dir", query.dir);
   for (const [column, text] of Object.entries(query.filters)) p.set(`f.${column}`, text);
   return p.toString();
+}
+
+// ---- Activity Explorer. Shapes of activity_db.queries; all values are stored text. ----
+export interface ActivityItem {
+  id: number;
+  source_row: number | null;
+  activity: string;
+  concat: string;
+  div: string;
+  dept: string;
+  apps: string;
+  sop_name: string;
+  status: string;
+  assessment_status: string;
+  category_notes: string;
+  unreviewed: boolean;
+}
+export interface ActivitiesResponse {
+  database_exists: boolean;
+  total: number;
+  filtered: number;
+  limit: number;
+  offset: number;
+  sort: { key: string; direction: "asc" | "desc" };
+  kpis: { activities: number; matching: number; unreviewed: number; assessment_done: number };
+  provenance: { with: number; without: number };
+  non_activity_rows: { recorded: boolean; count: number | null };
+  items: ActivityItem[];
+}
+export interface ActivityFilterOption {
+  value: string;
+  count: number;
+  label?: string; // "(blank)" for the empty value
+}
+export interface ActivityFilterField {
+  key: string;
+  column: string;
+  options: ActivityFilterOption[];
+}
+export interface ActivityFiltersResponse {
+  fields: ActivityFilterField[];
+  unreviewed: { yes: number; no: number };
+}
+export interface ActivityProvenance {
+  file_name: string;
+  sha256: string;
+  sheet_name: string;
+  source_row: number;
+}
+export interface ActivityResponse {
+  activity: {
+    id: number;
+    values: Record<string, string>;
+    unreviewed: boolean;
+    formula_labels: Record<string, string>;
+  };
+  source: ActivityProvenance | null;
 }
 
 // ---- Overview dashboard. Every figure is calculated by the service from the stored records (read-only). ----
@@ -381,6 +440,10 @@ export function createClient(options: ClientOptions = {}) {
       request<ActivityDetail>("GET", `/api/activity-detail?concat=${encodeURIComponent(concat)}`),
     changeWorkflowState: (id: number, change: StateChangeInput) =>
       request<{ change: { history_id: number; workflow_id: number } }>("POST", `/api/workflows/${id}/state`, { json: change }),
+    // ---- Activity Explorer (read-only). ----
+    activities: (query: ExplorerQuery) => request<ActivitiesResponse>("GET", `/api/activities?${toParams(query).toString()}`),
+    activity: (id: number) => request<ActivityResponse>("GET", `/api/activities/${id}`),
+    activityFilters: () => request<ActivityFiltersResponse>("GET", "/api/activity-filters"),
   };
 }
 

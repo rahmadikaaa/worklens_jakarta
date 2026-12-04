@@ -1,43 +1,35 @@
 ﻿import { expect, test } from "@playwright/test";
 
+// /lifecycle-pipeline/ now shows the To Be Automated workspace, not the mock Lifecycle board.
+// The mock board assertions (KPIs/flow/board, filters, detail/SOP/rework) were retired here (spec to-be-automated-workspace 7.2, D5 open).
+// Mocked read-only service, synthetic data. Full behaviour is covered in tba-workspace.spec.ts.
 test.describe("Lifecycle & Pipeline", () => {
-  test.beforeEach(async ({ page }) => {
+  test("shows the To Be Automated workspace with no mock board, banner tag or write", async ({ page }) => {
+    const API = "http://127.0.0.1:8100";
+    const writes: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().startsWith(API) && r.method() !== "GET" && r.method() !== "OPTIONS") writes.push(r.method());
+    });
+    await page.route(`${API}/api/**`, async (route) => {
+      const url = new URL(route.request().url());
+      const json = (status: number, body: unknown) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+      if (url.pathname === "/api/eligible-activities") {
+        return json(200, {
+          total: 1, with_workflow: 0, without_workflow: 1, filtered: 1, by_type: [{ value: "Type One", count: 1 }], limit: 25, offset: 0,
+          items: [{
+            id: 1, activity_concat: "syn-1", activity_name: "Alpha task", div: "DIV A", dept: "Dept A", apps: "App A", category_notes: "To Be Automated",
+            type_activity: "Type One", workflow_id: null, stage_code: null, stage_name: null, status_code: null, status_name: null,
+          }],
+        });
+      }
+      if (url.pathname === "/api/status") return json(200, { database: { state: "ok", message: "" }, max_upload_mb: 100, default_row_range: [2, 3510], import_enabled: true });
+      return json(404, { error: { code: "not_found", message: "x" } });
+    });
     await page.goto("/lifecycle-pipeline/");
-    await expect(page.getByRole("list", { name: "Lifecycle board" })).toBeVisible();
-  });
-
-  test("KPIs, flow and board share one dataset", async ({ page }) => {
-    const kpi = async (name: string) => Number(await page.getByRole("region", { name, exact: true }).locator(".kpi-value").innerText());
-    const active = await kpi("Active Workflows");
-    let flowTotal = 0;
-    for (const img of await page.getByRole("img", { name: /workflows, \d+ blocked/ }).all()) {
-      flowTotal += Number(/: (\d+) workflows/.exec((await img.getAttribute("aria-label")) ?? "")![1]);
-    }
-    expect(flowTotal).toBe(active);
-    expect(await page.locator(".wf-card").count()).toBe(active);
-    expect(await kpi("Blocked")).toBeGreaterThan(0);
-  });
-
-  test("filters, list view and sorting", async ({ page }) => {
-    await page.locator("label.field", { hasText: /^Status/ }).locator("select").selectOption("Blocked");
-    const blocked = await page.locator(".wf-card").count();
-    await page.getByRole("button", { name: "List view" }).click();
-    await expect(page.getByRole("row")).toHaveCount(blocked + 1);
-    await page.getByRole("button", { name: "Clear filters" }).click();
-    await page.getByRole("button", { name: /^Stage Aging/ }).click();
-    await page.getByLabel("Search workflows").fill("redis");
-    await expect(page.getByRole("row")).toHaveCount(2);
-  });
-
-  test("opens detail, SOP, and moves a workflow back for rework", async ({ page }) => {
-    await page.locator(".wf-card").first().click();
-    await expect(page.getByRole("region", { name: "Lifecycle progress" })).toBeVisible();
-    await page.getByRole("button", { name: "Open SOP" }).click();
-    await expect(page.getByRole("dialog").getByText("Activity Steps")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await page.locator("label.field", { hasText: /^Stage/ }).locator("select").selectOption("Intake");
-    await page.getByRole("button", { name: "Save change" }).click();
-    await page.getByRole("button", { name: "Back to pipeline" }).click();
-    await expect(page.getByRole("list", { name: "Lifecycle board" })).toBeVisible();
+    await expect(page.getByRole("table", { name: "To Be Automated Activities" })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Lifecycle board" })).toHaveCount(0);
+    await expect(page.locator(".mock-tag")).toHaveCount(0);
+    await expect(page.locator(".mock-banner")).toHaveClass(/mock-banner-real/);
+    expect(writes).toEqual([]);
   });
 });

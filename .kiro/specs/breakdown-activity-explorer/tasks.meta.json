@@ -1,0 +1,490 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "0.1 Record owner answers to D1, D3, D4 and D7 from `requirements.md` in the \"Open Decisions\" table (answer, date, who). D0 and D2 are closed by `SOURCE_OF_TRUTH.md`. D5 and D6 may stay open.": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893908968
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893918668
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893960850
+      }
+    ],
+    "0.2 Add `.gitignore` entries (Q-S6)": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893909676
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893963926
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893979198
+      }
+    ],
+    "1.1 Create `activity_db/__init__.py`, `migrations.py` and `__main__.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893910202
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893982460
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894017163
+      }
+    ],
+    "1.2 Add `tests/test_activity_db.py` migration cases": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893910421
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894021595
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894639243
+      }
+    ],
+    "2.1 Add the optional `source` argument to `record_id.import_rows`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893910653
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894642825
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894776526
+      }
+    ],
+    "2.2 Pass the source from `excel_import.import_xlsx` and `import_api/service.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893910781
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894779873
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894966002
+      }
+    ],
+    "2.3 Add `tests/test_activity_import_source.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893910886
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894969125
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895153602
+      }
+    ],
+    "3.1 Implement `list_activities` and `get_filter_options` in `activity_db/queries.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911004
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895156984
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895334095
+      }
+    ],
+    "3.2 Implement `get_activity`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911100
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895337187
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895488817
+      }
+    ],
+    "3.3 Add query tests to `tests/test_activity_db.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911187
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895491814
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895702244
+      }
+    ],
+    "4.1 Add `import_api/activity_api.py`, `service.py` methods and the three GET routes in `server.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911302
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895705700
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895847007
+      }
+    ],
+    "4.2 Add `tests/test_activity_api.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911418
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895850384
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896080969
+      }
+    ],
+    "5. Checkpoint: backend": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911520
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896084288
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896191650
+      }
+    ],
+    "6.1 Implement `activity_db/verify.py` and the `verify` subcommand": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911646
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896196453
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896407363
+      }
+    ],
+    "6.2 Add `tests/test_activity_verify.py`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911785
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896410785
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896713073
+      }
+    ],
+    "7.1 Add types and calls to `ui/lib/importApi.ts`; create `ui/lib/explorer.ts`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893911920
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896716847
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896788069
+      }
+    ],
+    "7.2 Add `ui/tests/unit/explorer.test.ts`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912083
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896791436
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896864350
+      }
+    ],
+    "8.1 Create `ui/app/activity-explorer/page.tsx` and `ui/components/explorer/ActivityExplorer.tsx`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912199
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896868592
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897005420
+      }
+    ],
+    "8.2 Update `ui/lib/nav.ts` and `ui/tests/unit/nav.test.ts`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912329
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897008964
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897090573
+      }
+    ],
+    "9.1 Create `ui/components/explorer/ActivityDetailDrawer.tsx`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912433
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897094172
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897237080
+      }
+    ],
+    "10.1 Add `ui/tests/e2e/explorer.spec.ts`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912531
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897241351
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897520515
+      }
+    ],
+    "11.1 Run the automated suites once": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912637
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897524575
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897731541
+      }
+    ],
+    "11.2 Run the live comparison on a copy and record it in `.kiro/specs/breakdown-activity-explorer/verification.md`": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912733
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795898024621
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795898180058
+      }
+    ],
+    "12. Final checkpoint": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893912828
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795898183911
+      },
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795898369367
+      }
+    ],
+    "0. Resolve blocking decisions (owner, no code)": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795893979355
+      }
+    ],
+    "1. Add the provenance tables": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795894639512
+      }
+    ],
+    "2. Write provenance during import": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895153827
+      }
+    ],
+    "3. Add the read-only queries": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795895702597
+      }
+    ],
+    "4. Expose the routes": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896081191
+      }
+    ],
+    "6. Add the read-only workbook verification": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896713275
+      }
+    ],
+    "7. Add UI client and pure logic": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795896864639
+      }
+    ],
+    "8. Build the Explorer page": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897090809
+      }
+    ],
+    "9. Build the Activity detail": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897237732
+      }
+    ],
+    "10. Add mocked end-to-end tests": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795897521004
+      }
+    ],
+    "11. Verify once": [
+      {
+        "executionId": "f52ecb1a-59d0-46bb-a963-6609a8c4bd60",
+        "chatSessionId": "sess_f5269da2-ee71-4a18-b4a1-24947d14882c",
+        "timestamp": 1795898180576
+      }
+    ]
+  }
+}

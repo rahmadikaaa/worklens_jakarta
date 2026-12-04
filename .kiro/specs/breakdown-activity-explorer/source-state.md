@@ -45,6 +45,22 @@ Context: this is the file the first version of this spec was verified against. I
 | Against Layer 1 | 3,489 CONCAT values match. 20 exist only in the database (and Layer 2). 486 of the 3,489 matching rows differ in at least one of the 35 shared columns (Category Notes 395, Additional Notes 201, Tools 63, Improvement Category 46, DEPT 34, Number Activity 34, Assessment Status 33, Category Action 25, others fewer). `Link IDP` and `Prerequisite` have no Layer 1 counterpart. `Link Wiki` has no database column. |
 | Unreviewed by structural rule | 272. |
 
+## Layer 4. 28 Nov snapshot, as reported by `docs/updated-knowledge-28nov-data-dictionary.md` (added 2026-11-28)
+Status: **Reported, not verified.** Figures come from that document. The workbook `28nov(1).xlsx` was not opened, and its location, size and hash are not recorded. Counts and column names only; no source values (Q-S6).
+
+| Item | Reported |
+|---|---|
+| Shape | Sheet `Sheet1` (the baseline sheet is `Breakdown Activity`), 3,531 rows, 37 columns. Reported header has `Link IDP` and `Prerequisite` like Layer 2, but column 25 is `new additional note` (189 values) and there is no `Assessment Status` (Layer 1 and Layer 2 have it at Y). Other names and order match Layer 2 as listed. The header was not compared against the importer's contract; the importer would reject a changed name. |
+| CONCAT | Populated and unique in all 3,531 rows. |
+| Against Layer 3 | The database has 3,509 records, so the snapshot has 22 more rows. Not compared. |
+| Likely relative | `docs/SOURCE_SOP_REINSPECTION.md` records `source_sop (version 1).xlsx` (`Sheet1`, 37 columns, 3,522 rows). Many Layer 4 counts equal it (`Tools` 1,377, `Action by` 717, `New Improvement Category Fixed` 3,270, `Workload` 3,080) and the row count is 9 higher. The source document does not name it. ASSUMED, not checked. |
+| Against Layer 1 (counts that differ) | `Phase` has 4 labels (baseline: `Phase 1`, `Phase 2`). `Support Needed` has 14 values (baseline: empty). `Module AO` has 9 values (baseline: empty). In `source_sop (version 1).xlsx` the same oddities sit in the 14-row shift block, rows 2808 to 2821 (REINSPECTION Q-1): `Support Needed` holds a `Phase` label, `Phase` holds `Ops Activity` labels. Same cause here is ASSUMED. `Prerequisite` has 23 (no baseline column). `Link IDP` has 2. `Improvement Category` is reported as `Automation` 1,519, `As Is` 1,220, `Dismantled` 498, 294 blank (baseline: 1,481, 1,271, 484, plus 1 `Automated`, 252 blank). `Category Notes` has 301 blank (baseline 259). |
+| Counts that agree with Layer 1 | `Workload`, `Durasi after`, `Workload after` 3,080 each. `New Improvement Category Fixed` numeric `0` in 203 rows. `Confirmation Tower/L2` empty. |
+| Counting rule (inferred) | The reported `Team QC`, `SOP Name` and `Status (Old)` coverage equals the text-only counts of `source_sop (version 1).xlsx`, and `Event Per Month` and `Durasi (Menit)` coverage equals the numeric plus text count minus the text `N/A` cells (68 and 1). So `#N/A` and text `N/A` look to be counted as blank. ASSUMED, not checked. |
+| Internal inconsistency | `APP PRIORITY` blank count: 48 in the column table, 60 in the distribution table (3,531 minus 3,471 is 60). 48 equals the `#N/A` count of the other files, so 60 is probably 48 `#N/A` plus 12 true blanks. ASSUMED. |
+| Sensitivity | The source document quotes real URLs and person names. Do not copy them into other docs. |
+
+Whether Layer 4 is a successor of Layer 2 or a different export is not known (extends D1). If Layer 4 has no `Assessment Status`, the Assessment List scope in `assessment_db/scope.py` (`Assessment Status` not `Done`) has no input in that file. Not decided here.
 ## Reading the layers together (no verdict)
 
 - Layer 2 is dated later than Layer 1 (2026-11-23 vs 2026-11-17) and has one more column set and 20 more rows. Whether it is a successor, a working copy, or something else is not known. Not decided here.
@@ -57,11 +73,12 @@ Context: this is the file the first version of this spec was verified against. I
 | Date | Entry |
 |---|---|
 | 2026-11-27 | First version written from Layer 2 and Layer 3 because `SOURCE_OF_TRUTH.md` was not found at that time. Decisions D0 to D7 recorded. Findings above (Layer 2, Layer 3 against Layer 2) are preserved here and in `design.md`. |
+| 2026-11-28 | Layer 4 added from `docs/updated-knowledge-28nov-data-dictionary.md` (reported, not verified). |
 | 2026-11-28 | `SOURCE_OF_TRUTH.md` read in full. Layer 1 added as the approved baseline. Layer 2 and 3 kept as additional information about the current project state. Decisions re-expressed against Layer 1 without removing the Layer 2 and 3 findings. Q-S1 to Q-S6 added as requirements 11 to 13. Open decisions kept open (D1, D3, D4, D5, D6, D7). |
 
 ## Unresolved (owner)
 
-D1 which workbook the Explorer follows and whether Layer 2 is re-verified; D3 the unreviewed rule; D4 import of Layer 1 into the database and handling of the 20 database-only records; D5; D6; D7. See `requirements.md`, Open Decisions.
+D1 which workbook the Explorer follows and whether Layer 2 or Layer 4 is re-verified; D3 the unreviewed rule; D4 import of Layer 1 into the database and handling of the 20 database-only records; D5; D6; D7. See `requirements.md`, Open Decisions.
 
 ## Related project context that bears on this spec (added 2026-11-28, additive)
 

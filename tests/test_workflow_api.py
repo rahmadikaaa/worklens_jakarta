@@ -2,6 +2,7 @@
 Run from the repository root: python -m unittest discover -s tests -v"""
 from __future__ import annotations
 
+import hashlib
 import http.client
 import json
 import sqlite3
@@ -18,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from import_api import ImportService, make_server  # noqa: E402
 from record_id import SOURCE_COLUMNS, import_rows  # noqa: E402
 from workflow_db import migrate  # noqa: E402
+from workflow_db.creation import normalize_note  # noqa: E402
 
 ORIGIN = "http://127.0.0.1:3100"
 CLIENT = {"X-WorkLens-Client": "ui", "Origin": ORIGIN}
@@ -227,6 +229,128 @@ class EligibleOverviewTests(ApiCase):
             self.assertEqual(self.create(item["activity_concat"])[0], 201, item["activity_concat"])
         self.assertEqual(self.create("act-4")[1]["error"]["code"], "activity_not_eligible")  # not in the list, refused by creation too
         self.assertEqual(self.overview()["with_workflow"], 3)
+
+
+class EligibleByTypeTests(ApiCase):
+    """by_type and the type filters of GET /api/eligible-activities (synthetic data only).
+    **Validates: Requirements 2.2, 4.3, 4.4, 4.5, 8.1, 8.2**"""
+
+    TYPES = {  # seed -> stored TYPE ACTIVITY (the column is NOT NULL, so blanks are "" and spaces)
+        1: "Alert", 2: "alert", 3: "Alert Handling", 4: "  ", 5: "", 6: "   ", 7: "#N/A", 8: "Alert", 10: "Report",
+    }
+
+    def setUp(self) -> None:
+        super().setUp()
+        rows = [row(n) for n in (1, 2, 3, 4, 5, 6, 7, 8)]
+        rows.append(row(9, "Audit"))
+        rows.append(row(10, " To be  automated "))
+        import_rows(rows, self.db)
+        for seed, value in self.TYPES.items():
+            self.sql('UPDATE record SET "TYPE ACTIVITY" = ? WHERE "CONCAT" = ?', (value, f"act-{seed}"))
+        self.sql('UPDATE record SET "TYPE ACTIVITY" = ? WHERE "CONCAT" = ?', ("Alert", "act-9"))  # not eligible
+        self.create("act-1")
+        self.create("act-7")
+
+    def overview(self, query: str = ""):
+        status, data = self.call("GET", "/api/eligible-activities" + query)
+        self.assertEqual(status, 200, query)
+        return data
+
+    def eligible_rows(self) -> list[tuple]:
+        return [
+            r for r in self.sql(
+                'SELECT r."CONCAT", r."Category Notes", r."TYPE ACTIVITY", w.workflow_id '
+                'FROM record r LEFT JOIN workflow w ON w.activity_concat = r."CONCAT"'
+            )
+            if normalize_note(r[1]) == normalize_note("To Be Automated")
+        ]
+
+    def by_type(self, query: str = "") -> dict:
+        return {e["value"]: e["count"] for e in self.overview(query)["by_type"]}
+
+    def test_counts_equal_direct_sql(self) -> None:
+        rows = self.eligible_rows()
+        data = self.overview()
+        with_wf = sum(1 for r in rows if r[3] is not None)
+        self.assertEqual((data["total"], data["with_workflow"], data["without_workflow"]), (len(rows), with_wf, len(rows) - with_wf))
+        self.assertEqual((data["total"], data["with_workflow"]), (9, 2))
+
+    def test_by_type_is_an_exact_group_by_and_sums_to_filtered(self) -> None:
+        expected = {v: n for v, n in self.sql(
+            'SELECT r."TYPE ACTIVITY", COUNT(*) FROM record r WHERE r."CONCAT" IN (%s) '
+            'AND TRIM(COALESCE(r."TYPE ACTIVITY", \'\')) <> \'\' GROUP BY r."TYPE ACTIVITY"'
+            % ",".join("?" * len(self.eligible_rows())),
+            tuple(r[0] for r in self.eligible_rows()),
+        )}
+        got = self.by_type()
+        self.assertEqual({k: v for k, v in got.items() if k is not None}, expected)
+        for variant in ("Alert", "alert", "Alert Handling"):
+            self.assertIn(variant, got)  # case and wording variants stay separate
+        self.assertEqual(got["Alert"], 2)
+        data = self.overview()
+        self.assertEqual(sum(e["count"] for e in data["by_type"]), data["filtered"])
+
+    def test_blank_values_share_one_null_entry_and_na_text_is_its_own(self) -> None:
+        data = self.overview()
+        nulls = [e for e in data["by_type"] if e["value"] is None]
+        self.assertEqual(nulls, [{"value": None, "count": 3}])  # "" and space-only values
+        self.assertEqual(self.by_type()["#N/A"], 1)
+        self.assertNotIn("", [e["value"] for e in data["by_type"]])
+
+    def test_q_and_workflow_narrow_by_type(self) -> None:
+        self.assertEqual(self.by_type("?workflow=with"), {"Alert": 1, "#N/A": 1})
+        without = self.by_type("?workflow=without")
+        self.assertEqual((without["Alert"], without[None], "#N/A" in without), (1, 3, False))
+        self.assertEqual(self.by_type("?q=act-3"), {"Alert Handling": 1})
+        self.assertEqual(self.by_type("?q=act-8&workflow=without"), {"Alert": 1})
+        self.assertEqual(self.overview("?q=act-8&workflow=with")["by_type"], [])
+
+    def test_type_filters_narrow_items_only(self) -> None:
+        base = self.overview()
+        exact = self.overview("?type_activity=" + quote("alert"))
+        self.assertEqual([i["activity_concat"] for i in exact["items"]], ["act-2"])  # exact value, not case-folded
+        self.assertEqual(exact["filtered"], 1)
+        blank = self.overview("?type_blank=1")
+        self.assertEqual(sorted(i["activity_concat"] for i in blank["items"]), ["act-4", "act-5", "act-6"])
+        self.assertEqual(blank["filtered"], 3)
+        na = self.overview("?type_activity=" + quote("#N/A"))
+        self.assertEqual([i["activity_concat"] for i in na["items"]], ["act-7"])
+        for data in (exact, blank, na):
+            self.assertEqual((data["total"], data["with_workflow"], data["without_workflow"]), (base["total"], base["with_workflow"], base["without_workflow"]))
+            self.assertEqual(data["by_type"], base["by_type"])
+
+    def test_invalid_type_parameters_return_400(self) -> None:
+        for query in ("?type_activity=Alert&type_blank=1", "?type_activity=" + "x" * 256):
+            status, data = self.call("GET", "/api/eligible-activities" + query)
+            self.assertEqual((status, data["error"]["code"]), (400, "invalid_request"), query[:40])
+        self.assertEqual(self.call("GET", "/api/eligible-activities?type_activity=" + "x" * 255)[0], 200)
+
+    def test_existing_keys_and_ordering_unchanged(self) -> None:
+        data = self.overview()
+        self.assertEqual(
+            list(data), ["total", "with_workflow", "without_workflow", "filtered", "by_type", "limit", "offset", "items"]
+        )
+        self.assertEqual(
+            list(data["items"][0]),
+            ["id", "activity_concat", "activity_name", "div", "dept", "apps", "category_notes", "type_activity",
+             "workflow_id", "stage_code", "stage_name", "status_code", "status_name"],
+        )
+        names = [i["activity_name"].lower() for i in data["items"]]
+        self.assertEqual(names, sorted(names))
+        counts = [e["count"] for e in data["by_type"]]
+        self.assertEqual(counts, sorted(counts, reverse=True))
+
+    def test_reading_leaves_the_database_file_byte_identical(self) -> None:
+        """**Validates: Requirements 1.4, 7.1, 8.1**"""
+        def digest() -> str:
+            return hashlib.sha256(self.db.read_bytes()).hexdigest()
+
+        before = digest()
+        self.overview()
+        self.overview("?type_activity=" + quote("Alert"))
+        self.overview("?type_blank=1")
+        self.overview("?workflow=without&q=act")
+        self.assertEqual(digest(), before)
 
 
 class EligibleOverviewNotReadyTests(ApiCase):

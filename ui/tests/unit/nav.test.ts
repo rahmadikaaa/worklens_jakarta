@@ -7,7 +7,7 @@ const BLUEPRINT_LABELS = [
   "Overview",
   "Activity Explorer",
   "Automation Portfolio",
-  "Lifecycle & Pipeline",
+  "To Be Automated",
   "Workflows",
   "Assessment",
   "Prioritization",
@@ -63,13 +63,13 @@ describe("navigation registry", () => {
     }
   });
 
-  it("builds Overview, Lifecycle & Pipeline, Workflows, Assessment, Data Sources and Source Data; every other page is a labeled placeholder", () => {
+  it("builds Overview, Activity Explorer, To Be Automated, Workflows, Assessment, Data Sources and Source Data; every other page is a labeled placeholder", () => {
     const built = NAV.filter((n) => !isPlaceholder(n));
-    expect(built.map((n) => n.label)).toEqual(["Overview", "Lifecycle & Pipeline", "Workflows", "Assessment", "Data Sources", "Source Data"]);
+    expect(built.map((n) => n.label)).toEqual(["Overview", "Activity Explorer", "To Be Automated", "Workflows", "Assessment", "Data Sources", "Source Data"]);
   });
 
-  it("labels every page as mock data except the five live functional pages (Lifecycle & Pipeline is built on mock data)", () => {
-    expect(NAV.filter((n) => !["", "data-sources", "source-data", "workflows", "assessment"].includes(n.slug)).every((n) => (n.dataMode ?? "mock") === "mock")).toBe(true);
+  it("labels every page as mock data except the seven live functional pages", () => {
+    expect(NAV.filter((n) => !["", "activity-explorer", "data-sources", "source-data", "workflows", "assessment", "lifecycle-pipeline"].includes(n.slug)).every((n) => (n.dataMode ?? "mock") === "mock")).toBe(true);
     expect(findBySlug("")?.dataMode).toBe("live_derived");
     expect(findBySlug("")?.kind).toBe("functional");
     expect(findBySlug("data-sources")?.dataMode).toBe("live");
@@ -80,11 +80,13 @@ describe("navigation registry", () => {
     expect(findBySlug("assessment")?.kind).toBe("functional");
     expect(findBySlug("workflows")?.dataMode).toBe("live_write");
     expect(findBySlug("workflows")?.kind).toBe("functional");
-    expect(findBySlug("activity-explorer")?.kind).toBe("not_implemented");
+    expect(findBySlug("activity-explorer")?.dataMode).toBe("live_read");
+    expect(findBySlug("activity-explorer")?.kind).toBe("functional");
   });
 
   it("never claims a concept page is a working demo", () => {
-    expect(findBySlug("lifecycle-pipeline")?.kind).toBe("demo");
+    expect(findBySlug("lifecycle-pipeline")?.kind).toBe("functional");
+    expect(findBySlug("lifecycle-pipeline")?.dataMode).toBe("live_read");
     for (const slug of ["prioritization", "benefits-performance", "governance-controls", "risk-register"]) {
       expect(findBySlug(slug)?.kind, slug).toBe("concept_preview");
     }
@@ -104,7 +106,7 @@ describe("sidebar sections", () => {
   it("groups pages into the requested sections, with Settings last", () => {
     expect(SIDEBAR.map((s) => [s.title, s.items.map((i) => findBySlug(i.slug)?.label)])).toEqual([
       ["Dashboard", ["Overview"]],
-      ["Automation", ["Activity Explorer", "Automation Portfolio", "Lifecycle & Pipeline"]],
+      ["Automation", ["Activity Explorer", "Automation Portfolio", "To Be Automated"]],
       ["Insights", ["Assessment", "Prioritization", "Benefits & Performance"]],
       ["Governance", ["Governance & Controls", "Risk Register", "Audit Trail"]],
       ["Data", ["Data Sources", "Source Data", "Data Quality", "Enrichment", "Change Detection", "Processing History"]],
@@ -115,7 +117,7 @@ describe("sidebar sections", () => {
     expect(SIDEBAR[0]?.fixed).toBe(true);
   });
 
-  it("lists every page exactly once, except Workflows, which is reached through Lifecycle & Pipeline", () => {
+  it("lists every page exactly once, except Workflows, which is reached through To Be Automated", () => {
     const slugs = SIDEBAR.flatMap((s) => s.items.map((i) => i.slug));
     expect(slugs.sort()).toEqual(NAV.map((n) => n.slug).filter((s) => s !== "workflows").sort());
   });

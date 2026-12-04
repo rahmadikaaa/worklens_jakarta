@@ -4,6 +4,8 @@ Source: `SOP L1 AGIT.xlsx`, SHA-256 `AA7B8166DEB3CC5944C40793101282F8CE37325E266
 
 This dictionary answers two questions for each of the 36 columns: **what the source contains** (Verified in Phase 1, locked) and **what the column means** (only as far as it is stated, with its status).
 
+Later 37-column files (source_sop (version 1).xlsx, the 28 Nov report) are compared with this baseline in §8. They are not approved sources.
+
 ## 1. Status vocabulary
 
 | Label | Meaning |
@@ -137,3 +139,89 @@ Each item has an ID in `REQUIREMENTS_RECONCILIATION_Q1_Q51.md` §7 and a gate in
 - `Assessment Status` states and criteria (Q-R9).
 - Where reasoning, L2 feedback and follow-up plan live (Q-R8).
 - Activity identity across workbook versions (Q-R24).
+
+## 8. Consolidation across files (added 2026-11-28)
+Sections 1 to 7 describe the approved baseline (36 columns, A to AJ) and stay authoritative. Two later files have 37 columns. This section records how they relate to it and adds no new meaning.
+
+| File | Where recorded | Rows | Hash and date | Status |
+|---|---|---|---|---|
+| Baseline `SOP L1 AGIT.xlsx` (pinned, Q-S1) | `SOURCE_OF_TRUTH.md`, §§3 to 7 above | 3,495 (3,489 activity + 6 link-only) | Pinned (`AA7B8166…0092`) | **Confirmed** source; counts **Verified** |
+| `source_sop (version 1).xlsx` | `SOURCE_SOP_REINSPECTION.md` | 3,522, `Sheet1`, no formulas | `D8512191…B1CC`, 2026-11-22 | **Verified** (task-scoped read). Not a decided source (D-1) |
+| `28nov(1).xlsx` | `docs/updated-knowledge-28nov-data-dictionary.md`; layer log in `.kiro/specs/breakdown-activity-explorer/source-state.md` (Layer 4) | 3,531, `Sheet1` | Not recorded | **Reported, not verified.** Not opened. Relation to the others is **Assumed** |
+
+Any file with another hash needs re-verification before use (Q-S1, `SOURCE_OF_TRUTH.md` §9). No file other than the baseline is approved.
+
+### 8.1 Header: baseline against later files
+Letters A to AC are the same in all three, except H (`Link Wiki` in the baseline, `Link IDP` later). Later files insert `Prerequisite` at AD, so baseline AD to AJ become AE to AK. The 28 Nov report differs from `source_sop (version 1).xlsx` in one place: column Y is `new additional note` and `Assessment Status` is absent. Meaning of `Link IDP`, `Prerequisite` and `new additional note` is **Unresolved**.
+
+### 8.2 The 37 columns, 28 Nov coverage
+Filled counts are as reported for 28 Nov (3,531 rows). They look to exclude `#N/A` and text `N/A` (**Assumed**, see Layer 4 in `source-state.md`), so they are not comparable with the baseline counts in §4, which count errors as non-blank. Meanings and origin are in §4 under the baseline letter; none is changed here.
+
+| Col | Header | 28 Nov filled | Note |
+|---|---|---:|---|
+| A | DIV | 3,514 | |
+| B | CONCAT | 3,531 | Unique in 28 Nov. Identity unresolved (Q-R24) |
+| C | DEPT | 3,514 | |
+| D | APPS | 3,519 | |
+| E | APP PRIORITY | 3,471 | Blank count reported as 48 and as 60 |
+| F | TYPE ACTIVITY | 3,519 | Monitoring label variants (§8.4) |
+| G | ACTIVITY NAME | 3,531 | |
+| H | Link IDP | 2 | Baseline: `Link Wiki`, 2 |
+| I | Link Confluence | 3,364 | |
+| J | Number Activity | 3,432 | All `1` |
+| K | Durasi (Menit) | 3,244 | |
+| L | Event Per Month | 3,174 | |
+| M | Workload | 3,080 | |
+| N | Durasi after | 3,080 | |
+| O | Workload after | 3,080 | |
+| P | Automation/Manual | 3,237 | `Manual`, `AO` |
+| Q | FMC/Mobile | 3,063 | |
+| R | Team QC | 3,281 | Names, not recorded |
+| S | SOP Name | 2,861 | |
+| T | Status | 3,175 | |
+| U | Status (Old) | 3,164 | |
+| V | TYPE ACTIVITY2 | 3,237 | |
+| W | Improvement Category | 3,237 | |
+| X | Additional Notes | 3,192 | |
+| Y | new additional note | 189 | Replaces `Assessment Status` in 28 Nov. **Unresolved** |
+| Z | Category Notes | 3,230 | Distribution in §8.3 |
+| AA | Tools | 1,377 | |
+| AB | Action by | 717 | Third label `AION` also in `source_sop (version 1).xlsx` (1 row) |
+| AC | Category Action | 139 | Baseline 114 |
+| AD | Prerequisite | 23 | New. Free text. Not in the baseline |
+| AE | New Improvement Category Fixed | 3,270 | Numeric `0` in 203 rows, as in the baseline |
+| AF | Confirmation Tower/L2 | 0 | Empty in all files |
+| AG | Support Needed | 14 | Baseline empty. See shift block (§8.4) |
+| AH | Phase | 3,284 | Two extra labels (§8.4) |
+| AI | Ops Activity | 3,237 | Two extra labels (§8.4) |
+| AJ | Tools Automation | 3,223 | `Not Automate` is not a tool |
+| AK | Module AO | 9 | Baseline empty |
+
+### 8.3 Classification labels across files (counts)
+Low-cardinality labels only (Q-S6). Differences are recorded, not judged: no file is a correction of another unless the owner says so (D-13).
+
+| Column | Baseline | `source_sop (version 1)` | 28 Nov (reported) |
+|---|---|---|---|
+| Improvement Category | Automation 1,481; As Is 1,271; Dismantled 484; Automated 1; blank 252 | Automation 1,482; As Is 1,271; Dismantled 484; blank 285 | Automation 1,519; As Is 1,220; Dismantled 498; blank 294 |
+| Category Notes | Already Automation 1,481; Not Possible Automate 780; Dismantled 488; Not Yet Solution 351; To Be Automated 118; variants and free text | 1,459; 965; 458; 168; 177; `To be automated` 3 | 1,478; 850; 456; 58; 181; `To be automated` 3; `Already automate` 1; **`No Activity` 203**; blank 301 |
+| TYPE ACTIVITY2 | 5 labels | 5 labels (Alert & Incident 1,732; Service Request & Complaint Handling 1,190; Daily Activity 193; Audit 71; Change 51) | Same five, same counts |
+
+`No Activity` in `Category Notes` is not in the other two files. Its meaning is **Unresolved**. `Not Possible Automate` and the `Category Notes` to `Improvement Category` mapping stay as in §4 (Q-R4, Q-R7).
+
+### 8.4 Relationships and data quality (by status)
+| Item | Status | Detail |
+|---|---|---|
+| `Workload` = `Durasi (Menit)` × `Event Per Month`; `Workload after` = `Durasi after` × `Event Per Month`; `Durasi after` = 0.1 × `Durasi (Menit)` | **Verified** as stored values in `source_sop (version 1).xlsx` (3,080 of 3,080; 3,061 of 3,080 for the 0.1 relation). Formulas in the baseline. **Reference** (Q37 to Q40) | Observation only. **Not approved** under the calculation gate (Q-R3). The 28 Nov document reaches the same hypothesis from names. Role of `Number Activity` (always `1`) unresolved (Q-B6) |
+| `CONCAT` = `APPS - ACTIVITY NAME` | **Verified** (baseline formula). In `source_sop (version 1).xlsx` equal in 3,509 of 3,520; 11 rows have a blank `APPS` | Identity across files: Q-R24 |
+| Parallel columns: `Status` / `Status (Old)`; `Improvement Category` / `New Improvement Category Fixed`; `TYPE ACTIVITY` / `TYPE ACTIVITY2`; `Additional Notes` / `new additional note`; `Tools` / `Tools Automation` | First two pairs and `Tools` pair: **Reference** or **Unresolved** as in §4. `TYPE ACTIVITY2` is a formula on `TYPE ACTIVITY` in the baseline (**Verified**). The `Additional Notes` pair is **Assumed** from names | Which column of a pair is current: Q-B4. Do not merge pairs without an owner mapping |
+| Spelling variants in `TYPE ACTIVITY` (monitoring), `FMC/Mobile`, `Status` and `Status (Old)` (`Take Out` in 4 spellings), `Team QC` (one alias), `Tools Automation` (casing), `Category Notes` (casing) | **Verified** in the baseline and `source_sop (version 1).xlsx`; reported for 28 Nov | Kept as read. Canonical values in the 28 Nov document are **Proposed** only |
+| Text in numeric columns (`30 menit`, `N/A`, `30/31`, `Quarterly`); numeric `0` in `New Improvement Category Fixed` (203) | **Verified** | Q-R3, Q-R5 |
+| `#N/A` cells: 232 in 108 rows, same per-column counts in the baseline and `source_sop (version 1).xlsx` | **Verified** | Q-B8. In 28 Nov they seem to count as blank (**Assumed**) |
+| Row shift block, rows 2808 to 2821 of `source_sop (version 1).xlsx`: `Support Needed` holds a `Phase` label, `Phase` holds `Ops Activity` labels, `Ops Activity` holds tool labels | **Verified** in that file. The same 14 `Support Needed` values and extra `Phase` and `Ops Activity` labels appear in the 28 Nov report; same cause **Assumed** | Treatment: D-4. Do not read them as business values |
+| 11 rows with `ACTIVITY NAME` but blank `APPS`, `DIV`, `DEPT`, `APP PRIORITY`, `TYPE ACTIVITY` | **Verified** in `source_sop (version 1).xlsx` | Q-B8, D-6 |
+| Untrimmed text: `CONCAT` 137, `ACTIVITY NAME` 137, `Link Confluence` 78 | **Verified** (baseline and `source_sop (version 1).xlsx`) | Kept as read |
+| Sparse or empty: `Link IDP` 2, `Prerequisite` 21 to 23, `Module AO` 9, `Confirmation Tower/L2` 0 | **Verified** (`source_sop (version 1).xlsx`) and reported (28 Nov) | Q-R8 |
+| Link validity | **Unresolved**. No link was followed (Q-S2) | |
+
+### 8.5 Unresolved, added by this consolidation
+All earlier items in §7 and `REQUIREMENTS_RECONCILIATION_Q1_Q51.md` §7 stay. New: Q-R26 and Q-R27 (same file). File-level decisions D-1 to D-13 are in `SOURCE_SOP_REINSPECTION.md` §9. Benefit wording from the 28 Nov document: a workload reduction is capacity or time, not cash savings, unless Finance validates spend. No benefit calculation is approved.

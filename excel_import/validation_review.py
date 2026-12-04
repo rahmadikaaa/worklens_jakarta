@@ -8,16 +8,17 @@ Gate rules:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
 from record_id import ConcatValidationError, ImportResult, RecordIdError, import_rows, validate_concat
-from record_id.store import _check_location, db_path_from_env
+from record_id.store import SourceInfo, _check_location, db_path_from_env
 
 from .duplicate_detector import ExactGroup, PotentialGroup, find_exact, find_potential
-from .excel_parser import DEFAULT_END_ROW, DEFAULT_START_ROW, ParsedSheet, parse_xlsx
+from .excel_parser import DEFAULT_END_ROW, DEFAULT_START_ROW, ParsedSheet, parse_xlsx, scan_nonactivity_rows
 
 
 class ImportBlockedError(RecordIdError):
@@ -165,8 +166,14 @@ def import_xlsx(
     acknowledge_potential: bool = False,
     start_row: int = DEFAULT_START_ROW,
     end_row: int = DEFAULT_END_ROW,
+    file_name: str | None = None,
+    sha256: str | None = None,
 ) -> tuple[ImportResult, ValidationReport]:
-    """Parse, review, gate, then hand the rows to the existing import engine (`import_rows`)."""
+    """Parse, review, gate, then hand the rows to the existing import engine (`import_rows`).
+
+    Provenance (file name, SHA-256, sheet, Excel row numbers, Non_Activity_Rows of the whole sheet) is passed as
+    `source`. `file_name` and `sha256` default to the file's own name and hash (the API passes the upload's).
+    """
     path = Path(path)
     db = Path(db_path) if db_path is not None else db_path_from_env()
     _check_location(db, path)
@@ -175,5 +182,18 @@ def import_xlsx(
         raise ImportBlockedError(report)
     if report.potential_groups and not acknowledge_potential:
         raise ReviewRequiredError(report)
-    result = import_rows(parsed.rows, db, id_column_ignored=parsed.id_column_ignored)
+    if sha256 is None:
+        digest = hashlib.sha256()
+        with open(path, "rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+        sha256 = digest.hexdigest()
+    source = SourceInfo(
+        file_name=file_name if file_name is not None else path.name,
+        sha256=sha256,
+        sheet_name=parsed.sheet_name,
+        row_numbers=parsed.row_numbers,
+        nonactivity_rows=scan_nonactivity_rows(path, parsed.sheet_name),
+    )
+    result = import_rows(parsed.rows, db, id_column_ignored=parsed.id_column_ignored, source=source)
     return result, report

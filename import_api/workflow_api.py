@@ -124,16 +124,30 @@ def eligible_activities(db: Path, query: dict[str, list[str]]) -> dict:
     )
 
 
+MAX_TYPE_ACTIVITY_LENGTH = 255
+
+
 def eligible_overview(db: Path, query: dict[str, list[str]]) -> dict:
-    return _guard(
-        lambda: list_eligible_overview(
+    """Read-only. Optional `type_activity` (exact stored value, at most 255 characters) or `type_blank=1` (blank group)
+    narrow `filtered` and `items`. Giving both, or an over-long `type_activity`, is a 400 through `InvalidQueryError`."""
+    type_values = query.get("type_activity")
+    type_activity = type_values[-1] if type_values else None
+    type_blank = (query.get("type_blank") or [""])[-1].strip() == "1"
+
+    def read() -> dict:
+        if type_activity is not None and len(type_activity) > MAX_TYPE_ACTIVITY_LENGTH:
+            raise InvalidQueryError(f"type_activity must be at most {MAX_TYPE_ACTIVITY_LENGTH} characters")
+        return list_eligible_overview(
             db,
             limit=_whole(query.get("limit"), "limit", 25),
             offset=_whole(query.get("offset"), "offset", 0),
             search=(query.get("q") or [""])[-1],
             workflow=(query.get("workflow") or [""])[-1],
+            type_activity=type_activity,
+            type_blank=type_blank,
         )
-    )
+
+    return _guard(read)
 
 
 MAX_CONCAT_LENGTH = 1000

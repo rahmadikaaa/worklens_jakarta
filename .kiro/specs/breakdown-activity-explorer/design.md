@@ -290,3 +290,86 @@ For any database, the Activities KPI equals `total_records` of the Overview and 
 - **Stale database (D4).** Provenance cannot be backfilled honestly. A re-import of the approved file would change 486 matching records, cannot run at all with the current header check, may change Eligible Activities and the single existing Workflow's eligibility. It needs a backup and approval.
 - **Import path change.** `record_id.import_rows` is shared. The `source` argument is optional and the existing tests (`test_record_id`, `test_excel_import`, `test_import_api`) must pass unchanged.
 - **Static export.** Detail uses the id in a query parameter or drawer state, not a dynamic route, because the UI is a static export with `dynamicParams = false`.
+
+
+---
+
+# Part B design: Knowledge building (Proposed, 2026-11-29)
+
+Companion to Part B in `requirements.md`. Proposed only. No schema or code exists. Table and field names are illustrative until D14 and the task list are approved.
+
+## Structure and flow
+
+```
+Activity Explorer (/activity-explorer)  one page, one Activity at the centre
+
+ List (Part A) --------------------------> Detail drawer
+  search, filters, KPIs (Part A)            1 Source          Part A detail, unchanged
+  + Readiness column                        2 Process         description, steps, (diagram: D13)
+  + Gap filter (Aspect, State)              3 Applications    APPS as stored + application items
+  + Readiness counts strip                  4 Workflow        read-only Stage/Status, links to the
+                                                              existing Create / Open Workflow flow
+                                            5 Evidence and    items with evidence, review actions,
+                                              Readiness       Readiness per Aspect
+```
+
+User flow, one loop per Activity:
+
+```
+Explore -> see Gap -> Add (user draft) ----------------+
+                  \-> AI proposal (later, D10) ---+    |
+                                                  v    v
+                                   Review: accept / edit / reject
+                                                  |
+                                          Validated item  -> Readiness changes
+```
+
+## Data relationships
+
+```
+record (Part A, unchanged) --- CONCAT --- 1..* knowledge_item --- 0..* knowledge_evidence
+record --- activity_source (Part A provenance)
+record --- workflow (existing, read-only here) --- workflow_stage / workflow_history (existing)
+```
+
+- `knowledge_item`: activity CONCAT, aspect (`description`, `steps`, `process_diagram`, `application`), body, origin (`user`, `ai`), state (`draft`, `proposed`, `validated`, `rejected`), created by and at, reviewed by and at, supersedes (nullable item id), AI run reference (nullable).
+- `knowledge_evidence`: item id, type (`source_row`, `link`, `note`), reference text.
+- One table for all four Aspects. An application is an item whose body is the name. No separate application table until D11.
+- Keyed by CONCAT, not `record.id`, so a re-import cannot orphan items silently (R16.4).
+- Items are never updated in place except `state`, `reviewed by` and `reviewed at`. A change is a new row that supersedes the old one.
+
+State changes:
+
+| From | To | By |
+|---|---|---|
+| (new) | `draft` | user |
+| (new) | `proposed` | AI (only after D10) |
+| `draft`, `proposed` | `validated` | named reviewer |
+| `proposed`, `draft` | `rejected` | named reviewer |
+| `validated`, `proposed` | new `draft` that supersedes | user edit |
+
+Readiness for one Activity and Aspect, from the latest non-superseded, non-rejected items: no item = Missing, only `draft` = Draft, only `proposed` = Proposed, at least one `validated` = Validated. Multiple `application` items are each shown with their own state. Nothing is summed or scored.
+
+## Reuse, change, add
+
+| Area | Reuse as is | Change | Add |
+|---|---|---|---|
+| Part A list, filters, search, KPIs, provenance, formula labels | Yes | Readiness column and Gap filter | Readiness counts strip |
+| Part A detail | Yes (Source section) | Sections 2 to 5 | Knowledge routes (read first, writes after gates) |
+| Create Workflow flow, Workflow tables, History rules | Yes | none | Read-only Workflow section |
+| `source-state.md`, verification command | Yes | none | none |
+| Database | `record`, `activity_source`, `source_workbook`, `source_nonactivity_row` unchanged | none | `knowledge_item`, `knowledge_evidence` (after D14) |
+
+## Delivery order (Proposed)
+
+1. Read-only Part B: sections 2 to 5 render from empty tables, Workflow section reads existing data. Needs D8 only.
+2. User input, evidence and validation. Needs D9, D14, D12, D13.
+3. AI review. Needs D10 and the AI Provider Adapter decision.
+4. Application catalog. Needs D11.
+
+## Risks
+
+- **No identity yet.** Validation means little without a named person (D9). Writing before D9 would produce unattributable "validated" items.
+- **Free-text sensitivity.** User text may contain internal detail. R23.3 applies and field-level access is D-11 territory.
+- **Term collision.** "Workflow" for both the tracked item and a process flow causes wrong features. D8 first.
+- **Scope drift.** Readiness can become a score and Gap lists can become assessment. R22.3 and R15.5 block this. Downstream features stay out.

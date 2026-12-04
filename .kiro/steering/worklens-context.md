@@ -21,7 +21,7 @@ How `worklens2` and `work_lens` relate (successor, parallel track, or merge) is 
 - Locked: raw/processed/intelligence data are separate; sources are read-only, internal processing is write-enabled; no write-back to Excel Online. Storage, deployment, agent framework, SharePoint mechanism: **Unresolved** (`worklens_locked_context.md`).
 
 ## Source of truth (Approved)
-`SOURCE_OF_TRUTH.md` (Q-S1 to Q-S6, hash-pinned workbook in `worklens2`). Q-B1 to Q-B12 business definitions are **Unresolved**. The repo-root `SOP L1 AGIT.xlsx`, the database and their differences are logged by layer in `.kiro/specs/breakdown-activity-explorer/source-state.md`. Do not call a difference an error without proof.
+`SOURCE_OF_TRUTH.md` (Q-S1 to Q-S6, hash-pinned workbook in `worklens2`). Q-B1 to Q-B12 business definitions are **Unresolved**. The repo-root `SOP L1 AGIT.xlsx`, the database and their differences are logged by layer in `.kiro/specs/breakdown-activity-explorer/source-state.md` (Layer 4 = 28 Nov snapshot, reported not verified). Do not call a difference an error without proof.
 
 ## Guardrails (Approved, from `worklens2/AGENTS.md` and decisions)
 - Source workbooks are immutable. Raw values preserved. Every record traceable to workbook, sheet, row. Never invent missing values.
@@ -31,7 +31,7 @@ How `worklens2` and `work_lens` relate (successor, parallel track, or merge) is 
 
 ## What `work_lens` implements (Observed 2026-11-28; ADRs in `docs/DECISIONS/0001-0003`)
 - Import: `excel_import`, `record_id`, `import_api` (loopback, CORS allow-list, `X-WorkLens-Client`), Data Sources page. 37-column header contract. Stack differs from `worklens2` GT-1 (FastAPI + PostgreSQL); ADR 0003 is **Proposed**, so convergence is **Unresolved**.
-- Pages built: Overview (`live_derived`), Source Data (`live_read`), Data Sources, Workflows (`live_write`), Assessment (`live_assessment`). Demo or mock: Lifecycle & Pipeline, `/prototype/activity-workflow`. Placeholder: Activity Explorer and the `concept_preview` pages.
+- Pages built: Overview (`live_derived`), Source Data (`live_read`), Data Sources, Workflows (`live_write`), Assessment (`live_assessment`), To Be Automated Workspace (route `/lifecycle-pipeline`, `live_read`, read-only List and Board; D5, the Mock_Lifecycle disposition, stays **Unresolved**). Demo or mock: `/prototype/activity-workflow`. Placeholder: Activity Explorer and the `concept_preview` pages.
 - Workflow eligibility (Category Notes = To Be Automated) and the Assessment List scope (`Assessment Status` not "Done") are implemented interpretations, not stated business rules (`assessment_db/scope.py`).
 - Workflow creation writes no History row. History tracks Stage and Status changes only. **Approved** (`skill-routing.md`).
 - Live database: SQLite via `WORKLENS_DB`, `data/worklens.db`, 3,509 records, 1 Workflow, no provenance.

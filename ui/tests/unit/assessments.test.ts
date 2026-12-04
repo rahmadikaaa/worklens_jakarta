@@ -3,6 +3,7 @@ import {
   ACTION_LABEL,
   NOTES_MAX_LENGTH,
   actionFor,
+  backTarget,
   assessmentsQueryString,
   buildSaveInput,
   detailHref,
@@ -12,6 +13,7 @@ import {
   nextSort,
   notesTooLong,
   parseListQuery,
+  parseOrigin,
   serializeListQuery,
   statusTone,
   withChange,
@@ -98,5 +100,20 @@ describe("notes", () => {
   });
   it("sends the revision the screen loaded, so a stale screen is refused", () => {
     expect(buildSaveInput("c", 3, "text", true)).toEqual({ activity_concat: "c", notes: "text", expected_revision: 3, complete: true });
+  });
+});
+describe("opening the workspace from To Be Automated", () => {
+  it("adds the origin only when it is To Be Automated", () => {
+    expect(detailHref("a b")).toBe("/assessment/detail/?activity=a%20b");
+    const href = detailHref("App & Co #1", "tba");
+    const p = new URL(href, "http://x").searchParams;
+    expect(p.get("activity")).toBe("App & Co #1");
+    expect(p.get("from")).toBe("tba");
+  });
+  it("accepts only the known origin and falls back to the Assessment List", () => {
+    expect(parseOrigin("tba")).toBe("tba");
+    for (const v of [null, "", "TBA", "evil", "//x"]) expect(parseOrigin(v)).toBeUndefined();
+    expect(backTarget(undefined)).toEqual({ href: "/assessment/", label: "Assessment List" });
+    expect(backTarget("tba")).toEqual({ href: "/lifecycle-pipeline/", label: "To Be Automated" });
   });
 });

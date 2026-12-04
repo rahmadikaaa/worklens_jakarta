@@ -1,5 +1,5 @@
 ﻿import { PageHeader } from "@/components/PageHeader";
-import { LifecyclePipeline } from "@/components/lifecycle/LifecyclePipeline";
+import { TbaWorkspace } from "@/components/tba/TbaWorkspace";
 import { findBySlug } from "@/lib/nav";
 
 export default function LifecyclePipelinePage() {
@@ -8,7 +8,7 @@ export default function LifecyclePipelinePage() {
   return (
     <>
       <PageHeader item={item} />
-      <LifecyclePipeline />
+      <TbaWorkspace />
     </>
   );
 }

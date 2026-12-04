@@ -35,7 +35,7 @@ Scope limits: no property-based tests, no live E2E, no verification file, no sch
     - `importApi.activityDetail(concat)` using `encodeURIComponent`. Make `createWorkflow` use `createBody`.
     - _Requirements: 2.3, 2.4, 3.1, 3.2, 3.3, 4.4, 4.6, 4.8, 5.7, 5.8_
 
-- [ ] 4. Build the Activity Detail review step
+- [x] 4. Build the Activity Detail review step
   - [x] 4.1 Create `ui/components/workflow/ActivityDetailView.tsx`
     - Show title, the three not-documented messages, metadata, SOP references and the Confluence link beside each message. Open http or https links in a new tab with `rel="noopener noreferrer"` and show other values as plain text. Use the existing blank marker.
     - Reuse existing CSS classes. Add no new dependency.
@@ -55,14 +55,14 @@ Scope limits: no property-based tests, no live E2E, no verification file, no sch
     - Existing specs in this file must still pass.
     - _Requirements: 1.1, 1.4, 3.6, 4.2, 5.6, 6.4, 7.1, 7.2, 7.3, 7.4, 7.5_
 
-  - [ ] 4.4 Add two mocked UI cases in `ui/tests/e2e/workflows.spec.ts`
+  - [x] 4.4 Add two mocked UI cases in `ui/tests/e2e/workflows.spec.ts`
     - A detail load error shows the message and keeps the confirmation disabled.
     - A detail response that arrives after another Activity was opened is ignored.
     - Reuse the existing mocked client and helpers. Add no other cases.
     - _Requirements: 2.6, 2.8, 2.9, 4.8_
 
-- [ ] 5. Verify once
-  - [ ] 5.1 Run the automated suites once
+- [x] 5. Verify once
+  - [x] 5.1 Run the automated suites once
     - Run `python -m unittest discover -s tests`. In `ui/`, run `npm run typecheck`, `npm test`, `npm run build` and `npm run e2e`.
     - Rerun only if a failure requires it. Do not change the expectations of existing specs. Never modify `data/worklens.db`.
     - Report each command with its exit code and result in the final summary. Create no verification file.

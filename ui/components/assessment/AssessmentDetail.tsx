@@ -8,9 +8,11 @@ import { createClient, type ImportClient } from "@/lib/importApi";
 import {
   NOTES_MAX_LENGTH,
   STATUS_LABEL,
+  backTarget,
   buildSaveInput,
   isDirty,
   notesTooLong,
+  parseOrigin,
   statusTone,
   type AssessmentDetailResponse,
 } from "@/lib/assessments";
@@ -32,6 +34,7 @@ export function AssessmentDetail({ client: injected }: { client?: ImportClient }
   const client = useMemo(() => injected ?? createClient(), [injected]);
   const params = useSearchParams();
   const concat = params.get("activity") ?? "";
+  const back = backTarget(parseOrigin(params.get("from")));
   const [data, setData] = useState<AssessmentDetailResponse | null>(null);
   const [error, setError] = useState<Failure | null>(null);
   const [draft, setDraft] = useState("");
@@ -74,7 +77,7 @@ export function AssessmentDetail({ client: injected }: { client?: ImportClient }
       <section className="card" aria-label="Assessment Detail">
         <EmptyState title="No Activity selected" hint="Open an Activity from the Assessment List." />
         <p>
-          <Link href="/assessment/">Back to the Assessment List</Link>
+          <Link href={back.href}>Back to the {back.label}</Link>
         </p>
       </section>
     );
@@ -83,7 +86,7 @@ export function AssessmentDetail({ client: injected }: { client?: ImportClient }
     return (
       <>
         <p>
-          <Link href="/assessment/">← Assessment List</Link>
+          <Link href={back.href}>← {back.label}</Link>
         </p>
         <ErrorState
           title={error.code === "activity_not_found" ? "This Activity does not exist" : "The assessment could not be loaded"}
@@ -148,7 +151,7 @@ export function AssessmentDetail({ client: injected }: { client?: ImportClient }
   return (
     <div className="as-detail">
       <p>
-        <Link href="/assessment/">← Assessment List</Link>
+        <Link href={back.href}>← {back.label}</Link>
       </p>
       <section className="card" aria-label="Activity">
         <div className="card-head">

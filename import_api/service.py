@@ -298,6 +298,16 @@ class ImportService:
     def assessment_detail(self, query: dict[str, list[str]]) -> dict:
         return assessment_api.detail(self._readable_database(), query)
 
+    # ---------- Activity Explorer (read-only). See `activity_api` ----------
+    def activities(self, query: dict[str, list[str]]) -> dict:
+        return activity_api.list_(self._readable_database(), query)
+
+    def activity(self, activity_id: str) -> dict:
+        return activity_api.detail(self._readable_database(), activity_id)
+
+    def activity_filters(self) -> dict:
+        return activity_api.filters(self._readable_database())
+
     def start_assessment(self, body: dict) -> dict:
         return assessment_api.start(self._readable_database(), body)
 
@@ -569,6 +579,7 @@ class ImportService:
                 result, report = import_xlsx(
                     rec.path, conf.sheet, db_path,
                     acknowledge_potential=conf.acknowledge_potential, start_row=conf.start_row, end_row=conf.end_row,
+                    file_name=rec.filename, sha256=rec.sha256,
                 )
             except (ImportBlockedError, ReviewRequiredError) as error:
                 return self._fail(job, base, started, 409, "blocked", "The import was refused by validation. Nothing was imported.", error)
@@ -649,4 +660,5 @@ class ImportService:
         return self.job_view(job)
 
 from . import workflow_api  # noqa: E402  (imports ApiError from this module, so it comes last)
+from . import activity_api  # noqa: E402  (imports ApiError from this module, so it comes last)
 from . import assessment_api  # noqa: E402  (imports ApiError from this module, so it comes last)

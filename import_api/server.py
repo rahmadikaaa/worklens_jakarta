@@ -5,12 +5,15 @@ Endpoints (JSON; the upload body is the raw .xlsx):
   GET    /api/records                     ?limit&offset&q&sort&dir&f.<column>=<text>   read-only
   GET    /api/records/{id}                read-only
   GET    /api/overview                    ?f.<column>=<label>&rank&top   read-only aggregates
+  GET    /api/activities                  ?limit&offset&q&sort&dir&unreviewed=yes|no&f.<key>=<value> (repeatable)   read-only
+  GET    /api/activities/{id}             read-only (stored values and provenance)
+  GET    /api/activity-filters            read-only (distinct stored values with counts)
   GET    /api/workflow-options            stages and statuses, initial Stage ready?   read-only
   GET    /api/workflows                   ?limit&offset&q&stage&status&sort&dir   read-only
   GET    /api/workflows/{id}              read-only
   GET    /api/workflows/{id}/history      read-only, newest first
   GET    /api/workflow-eligible-activities ?limit&offset&q   read-only (eligible Activities without a Workflow)
-  GET    /api/eligible-activities         ?limit&offset&q&workflow=with|without   read-only (every eligible Activity, with its Workflow)
+  GET    /api/eligible-activities         ?limit&offset&q&workflow=with|without&type_activity=<exact>|type_blank=1   read-only (every eligible Activity, with its Workflow; type filters narrow filtered/items only, not both)
   GET    /api/activity-detail             ?concat=<CONCAT>   read-only (Activity detail for the Create Workflow review)
   POST   /api/workflows                   {activity_concat, owner?}
   POST   /api/workflows/{id}/state        {stage_code?, status_code?, reason?, changed_by?, expected_stage_code?, expected_status_code?}
@@ -49,6 +52,7 @@ MAX_JSON_BYTES = 64 * 1024
 _UPLOAD = re.compile(r"^/api/uploads/([^/]+)(?:/(validate|preview|confirm))?$")
 _JOB = re.compile(r"^/api/imports/([^/]+)$")
 _RECORD = re.compile(r"^/api/records/([^/]+)$")
+_ACTIVITY = re.compile(r"^/api/activities/([^/]+)$")
 _WORKFLOW = re.compile(r"^/api/workflows/([^/]+)(?:/(history|state))?$")
 
 
@@ -171,6 +175,13 @@ def make_server(service: ImportService, host: str = "127.0.0.1", port: int = 810
                     query = parse_qs(self.path.split("?", 1)[1], keep_blank_values=True) if "?" in self.path else {}
                     return self._send(200, service.overview(query))
                 query = parse_qs(self.path.split("?", 1)[1], keep_blank_values=True) if "?" in self.path else {}
+                if method == "GET" and path == "/api/activities":
+                    return self._send(200, service.activities(query))
+                if method == "GET" and path == "/api/activity-filters":
+                    return self._send(200, service.activity_filters())
+                m = _ACTIVITY.match(path)
+                if m and method == "GET":
+                    return self._send(200, service.activity(m.group(1)))
                 if method == "GET" and path == "/api/assessment-options":
                     return self._send(200, service.assessment_options())
                 if method == "GET" and path == "/api/assessments":

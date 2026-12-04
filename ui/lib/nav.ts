@@ -48,9 +48,9 @@ export const NAV: NavItem[] = [
     planned: ["Global filters", "KPI cards", "Estimated vs realized savings", "Improvement category and notes", "Workload by division, department and application", "Activity type, tools, phase and Team QC", "High-impact activities", "Data quality summary"],
   },
   {
-    slug: "activity-explorer", label: "Activity Explorer", group: "Workspace", icon: "table", kind: "not_implemented", iteration: 2,
-    summary: "Explore activity records. Not migrated to this repository yet.",
-    planned: ["Search", "Visual query builder", "Filters", "Multi-column sort", "Column visibility", "Saved views (simulated)", "Pagination", "Export (simulated)", "Record detail drawer with 5 tabs"],
+    slug: "activity-explorer", label: "Activity Explorer", group: "Workspace", icon: "table", kind: "functional", iteration: 2, built: true, dataMode: "live_read",
+    summary: "Browse the stored Activities, read-only. Search, filter and sort the list, open an Activity to see its stored values and where it came from in the source workbook. No eligibility, assessment or recommendation is shown.",
+    planned: ["Read-only Activity list with paging", "Search over five fields", "Filters with counts", "Activity detail with every stored value", "Source provenance (workbook, sheet, row)"],
   },
   {
     slug: "automation-portfolio", label: "Automation Portfolio", group: "Workspace", icon: "briefcase", kind: "concept_preview", iteration: 2,
@@ -58,9 +58,9 @@ export const NAV: NavItem[] = [
     planned: ["Portfolio totals", "Candidate and priority distribution", "Portfolio by department", "Portfolio table", "Duplicate candidates", "Item detail"],
   },
   {
-    slug: "lifecycle-pipeline", label: "Lifecycle & Pipeline", group: "Workspace", icon: "flow", kind: "demo", iteration: 2, built: true, dataMode: "mock",
-    summary: "Automation workflow pipeline from intake to live, with stage, status, SOP and aging per workflow.",
-    planned: ["Stage board: Intake to Hypercare", "Item count per stage", "Blocked items", "Pending approvals", "Lifecycle detail"],
+    slug: "lifecycle-pipeline", label: "To Be Automated", group: "Workspace", icon: "flow", kind: "functional", iteration: 2, built: true, dataMode: "live_read",
+    summary: "Browse the stored Activities marked To Be Automated, read-only. Switch between a List and a Board grouped by Type Activity. No calculation and no write action.",
+    planned: ["Read-only List of To Be Automated Activities", "Board grouped by Type Activity", "Count per column with show more", "Workflow marker on Activities that have one"],
   },
   {
     slug: "workflows", label: "Workflows", group: "Workspace", icon: "clipboard", kind: "functional", iteration: null, built: true, dataMode: "live_write",

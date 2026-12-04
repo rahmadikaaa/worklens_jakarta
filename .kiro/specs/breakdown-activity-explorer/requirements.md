@@ -1,5 +1,7 @@
 # Requirements Document
 
+> Part A (Requirements 1 to 14) is the read-only Explorer, implemented. Part B (Requirements 15 to 23, at the end) proposes knowledge building and is not approved.
+
 ## Introduction
 
 Activity Explorer (`/activity-explorer`) is today a "Not implemented" placeholder (`kind: "not_implemented"` in `ui/lib/nav.ts`). The only Explorer with data is an isolated UX prototype (`/prototype/activity-workflow`) that runs on invented mock Activities. This feature builds the real Activity Explorer on the `Breakdown Activity` worksheet, through the existing Activity Master (`record` table), and shows where every Activity came from in the workbook.
@@ -50,7 +52,7 @@ Findings that shape these requirements (details in `design.md`, section "Source 
 3. THE ingestion SHALL NOT store a Non_Activity_Row as an Activity (see Requirement 11 for how it is preserved).
 4. WHEN a Source_Workbook is verified read-only, THE verification SHALL report the worksheet name, the SHA-256 and whether it equals the Approved_Workbook hash, the header names (count and differences against the `record` columns, in both directions), the Activity count, the Non_Activity_Row count and Source_Rows, the Unreviewed_Record count and Source_Row ranges, and the Pivot_Area cell count. The report SHALL contain no source cell value (Requirement 13).
 5. IF the worksheet `Breakdown Activity` is missing, appears more than once, or the file cannot be read, THEN THE verification SHALL stop with a message that names the problem and SHALL change nothing. IF the SHA-256 differs from the Approved_Workbook hash, THEN THE verification SHALL still run but SHALL print "HASH DIFFERS FROM APPROVED BASELINE: re-verification pending" first. A header that differs from the `record` columns SHALL be reported as a difference, not hidden.
-6. WHEN verified against the Approved_Workbook, THE verification SHALL report 3,489 Activities, 6 Non_Activity_Rows (all Link_Only_Rows), 3,495 data rows and 252 Unreviewed_Records. These counts were reproduced read-only on 2026-11-28. **[Database-side sign-off is blocked by D1 and D4: today the database holds 3,509 Activities, 20 of them not in the approved baseline.]**
+6. WHEN verified against the Approved_Workbook, THE verification SHALL report 3,489 Activities, 6 Non_Activity_Rows (all Link_Only_Rows), 3,495 data rows and 252 Unreviewed_Records. These counts were reproduced read-only on 2026-11-28. **[D1 and D4 answered 2026-11-29: the database is not re-imported and the difference is documented. Today the database holds 3,509 Activities, 20 of them not in the approved baseline. Database-side counts are reported as they are, not expected to equal the baseline.]**
 7. THE Explorer_API and the Activity_Explorer SHALL NOT invent, derive or default any value for eligibility, assessment, recommendation or Workflow relationship, and SHALL show Category Notes and Assessment Status only as the stored text.
 8. THE Activity_Master and the Source_Workbook SHALL stay unmodified by every Explorer_API request and by the verification.
 9. THE import SHALL NOT treat a Pending_Verification_Workbook as the approved source silently: WHEN the upload SHA-256 differs from the Approved_Workbook hash, THE Provenance SHALL record the actual hash and THE Activity_Detail SHALL show "Hash differs from the approved baseline (re-verification pending)" next to it. Whether such an import is allowed at all is Open Decision D1.
@@ -136,7 +138,7 @@ Findings that shape these requirements (details in `design.md`, section "Source 
 1. THE Explorer_API SHALL mark an Activity as an Unreviewed_Record exactly when its trimmed `Assessment Status`, `Status` and `Category Notes` values are all empty.
 2. THE rule SHALL be defined once in the backend and used for the badge, the filter, the Explorer_KPIs and the verification.
 3. THE rule SHALL NOT use Source_Row ranges, Activity names or any constant row number, because existing records have no Source_Row. The owner-defined range 3239 to 3490 is used only by the verification as the expected result.
-4. WHEN verified against the Approved_Workbook, THE verification SHALL list the Source_Rows of the Unreviewed_Records and SHALL report whether they are exactly Excel rows 3239 to 3490 (expected: yes, 252 rows). WHEN verified against the database, THE verification SHALL report how many Unreviewed_Records the database holds. **[Today the database holds 272: the 20 records absent from the Approved_Workbook also match the rule (D1, D4).]**
+4. WHEN verified against the Approved_Workbook, THE verification SHALL list the Source_Rows of the Unreviewed_Records and SHALL report whether they are exactly Excel rows 3239 to 3490 (expected: yes, 252 rows). WHEN verified against the database, THE verification SHALL report how many Unreviewed_Records the database holds. **[Today the database holds 272: the 20 records absent from the Approved_Workbook also match the rule. Accepted as a documented difference (D1, D4 answered 2026-11-29).]**
 5. THE Unreviewed badge SHALL read "Not reviewed in source" and SHALL NOT use words that imply a decision (not "ineligible", "rejected" or "pending").
 6. THE existing Assessment List scope (`Assessment Status` is not "Done") SHALL stay unchanged and SHALL NOT be reused as the Unreviewed_Record rule.
 7. THE Explorer SHALL NOT classify an Unreviewed_Record as invalid, ineligible or excluded, and SHALL NOT remove it from any list, count or filter by default (Q-S4). THE Unreviewed note SHALL say that eligibility rules do not exist yet, so the record is outside approved business assessments until they do. The Explorer SHALL NOT produce any approved business assessment.
@@ -204,7 +206,7 @@ Findings that shape these requirements (details in `design.md`, section "Source 
 3. THE Explorer SHALL NOT present a Formula_Origin_Value (including Workload and Workload after) as an approved business calculation, and SHALL compute no metric from it.
 4. THE verification SHALL report, per column, how many cells are formulas and how many have no cached value, by counts only.
 5. THE Activity_Detail SHALL show, once, the stale-cache notice: cached values may differ from a fresh calculation (lookup sheets changed, external link, Excel Online save, `#N/A` from lookup misses at save time).
-6. **[Depends on D7: the label granularity, per cell or per column, and where the per-cell flag is stored.]**
+6. THE label granularity SHALL be per column (D7, answered 2026-11-29): no per-cell origin is stored. Partly-formula columns SHALL be labelled "may be derived".
 
 ### Requirement 13: Handle sensitive data (Q-S6)
 
@@ -236,12 +238,178 @@ Status of D0 to D7 after re-validation against `SOURCE_OF_TRUTH.md` (2026-11-28)
 | ID | Question | Status and evidence | Effect if unanswered |
 |---|---|---|---|
 | D0 | Which document is the source of truth? | **Defined and closed.** `SOURCE_OF_TRUTH.md` exists in the repository root (and in `worklens2/docs`, identical hash). The first version (2026-11-27) did not find it; it is now located and read. Authoritative workbook: Q-S1, SHA-256 `AA7B8166…D0092`, located in `worklens2`, not in this repository root. | None. |
-| D1 | **Which workbook is current?** The root file (`5B082D10…`, modified 2026-11-23) is newer than the approved file (modified 2026-11-17) and is a different workbook. It has 37 header columns (adds `Prerequisite` and `Link IDP`, lacks `Link Wiki`), 20 extra Activity rows at 3491 to 3510, and non-activity rows at 3511 and 3520 to 3524. The database and the importer follow it. Q-S1 says a different hash needs re-verification and inherits no approval. | **Open.** Source of truth defines the rule (re-verify) but not the answer. The earlier D1 ("are rows 3491 to 3510 valid Activities?", 2026-11-27) is kept as a sub-question: those rows exist in the latest operational workbook and the database, not in the approved baseline, and the owner has not said whether they are Activities. Options: (a) the approved file stays the source and the root file and database are documented differences; (b) the owner re-verifies the root file and decides whether it succeeds the baseline (updating the pinned hash is the owner's action, not this spec's); (c) another approach the owner names. | Verification reports the difference. No import from the root file is described as approved. Existing importer rejects the approved file (36-column header). |
+| D1 | **Which workbook is current?** The root file (`5B082D10…`, modified 2026-11-23) is newer than the approved file (modified 2026-11-17) and is a different workbook. It has 37 header columns (adds `Prerequisite` and `Link IDP`, lacks `Link Wiki`), 20 extra Activity rows at 3491 to 3510, and non-activity rows at 3511 and 3520 to 3524. The database and the importer follow it. Q-S1 says a different hash needs re-verification and inherits no approval. | **Answered 2026-11-29 by the Human Controller via Kiro session: option (a).** The approved workbook (Q-S1, SHA-256 `AA7B8166…D0092`) stays the source of truth. The repository-root file and the database are documented differences. Updating the pinned hash is the owner's later action. This spec does not change the importer header contract (37 columns). Background: source of truth defines the rule (re-verify) but not the answer. The earlier D1 ("are rows 3491 to 3510 valid Activities?", 2026-11-27) is kept as a sub-question: those rows exist in the latest operational workbook and the database, not in the approved baseline, and the owner has not said whether they are Activities. Options: (a) the approved file stays the source and the root file and database are documented differences; (b) the owner re-verifies the root file and decides whether it succeeds the baseline (updating the pinned hash is the owner's action, not this spec's); (c) another approach the owner names. | Closed. Verification reports the difference. No import from the root file is described as approved. Importer header contract unchanged (37 columns), so the importer still rejects the approved file (36-column header). |
 | D2 | What are the "6 link-only rows"? | **Defined and closed.** Q-S3 and source section 7: rows 3526, 3535, 3537, 3538, 3539, 3540 of the Approved_Workbook, only `Link Confluence` populated, not Activity records, to be preserved and classified separately. The earlier answer (2026-11-27: rows 3511 and 3520 to 3524) describes the latest operational workbook and remains an accurate observation of it. For the approved baseline the source of truth names the six rows above. | None. Requirement 11 implements it. |
-| D3 | Is the structural rule (`Assessment Status`, `Status`, `Category Notes` all blank) acceptable as the way to flag the Q-S4 set? | **Partly defined.** Q-S4 fixes the set (rows 3239 to 3490, 252 rows, flagged unreviewed, not invalid, outside approved assessments). It does not fix the rule. Checked read-only: the rule selects exactly these 252 rows in the Approved_Workbook. It also selects 20 more database records (D1). Rows 3234 to 3236 and 3149 to 3152 of the root file match only partly and are not flagged. | The rule is used and shown in plain words. After a provenance re-import the row range could replace it. |
-| D4 | May the approved workbook be imported into the live database, and what happens to the 20 database records absent from it? | **Open.** Database: 3,509 records from the root file. Against the Approved_Workbook, 3,489 CONCAT match, 20 exist only in the database, and 486 matching rows differ in at least one shared column (Category Notes 395, Additional Notes 201, Tools 63, Improvement Category 46, DEPT 34, Number Activity 34, Assessment Status 33). Columns `Link IDP` and `Prerequisite` have no counterpart and `Link Wiki` has none in the database. The earlier comparison (115 rows) was against the root file. A re-import changes Eligible Activities and may affect the one existing Workflow. No data was changed. | No re-import. Provenance only for future imports. Existing rows show "Source row not recorded". The Explorer shows the database as it is. |
+| D3 | Is the structural rule (`Assessment Status`, `Status`, `Category Notes` all blank) acceptable as the way to flag the Q-S4 set? | **Answered 2026-11-29 by the Human Controller via Kiro session: accepted.** The structural rule (`Assessment Status`, `Status`, `Category Notes` all blank after trimming) flags Unreviewed Records. Background: Q-S4 fixes the set (rows 3239 to 3490, 252 rows, flagged unreviewed, not invalid, outside approved assessments). It does not fix the rule. Checked read-only: the rule selects exactly these 252 rows in the Approved_Workbook. It also selects 20 more database records (D1). Rows 3234 to 3236 and 3149 to 3152 of the root file match only partly and are not flagged. | Closed. The rule is used and shown in plain words. |
+| D4 | May the approved workbook be imported into the live database, and what happens to the 20 database records absent from it? | **Answered 2026-11-29 by the Human Controller via Kiro session: no import now.** The approved workbook is not imported into `data/worklens.db` now. The database stays untouched. The 20 database-only records are left as is. Existing records show "Source row not recorded". Background: database holds 3,509 records from the root file. Against the Approved_Workbook, 3,489 CONCAT match, 20 exist only in the database, and 486 matching rows differ in at least one shared column (Category Notes 395, Additional Notes 201, Tools 63, Improvement Category 46, DEPT 34, Number Activity 34, Assessment Status 33). Columns `Link IDP` and `Prerequisite` have no counterpart and `Link Wiki` has none in the database. The earlier comparison (115 rows) was against the root file. A re-import changes Eligible Activities and may affect the one existing Workflow. No data was changed. | Closed. No re-import. Provenance only for future imports. Existing rows show "Source row not recorded". The Explorer shows the database as it is. |
 | D5 | Should the Overview page get an Unreviewed Records card? | **Open, not source-defined.** Requirement 8.5 keeps the Overview unchanged. | Not added. |
 | D6 | Should the prototype Explorer be removed after the real Explorer ships? | **Open, not source-defined.** | Kept unchanged. |
-| D7 | Q-S2 label granularity. | **Accepted in principle, implementation open.** Q-S2 approves cached snapshots with restrictions and requires per-cell formula origin and the label `workbook-derived (cached)`. The workbook has formula columns A, B, C (mostly), E, L (44 cells), M, N, O, Q, R, S (241 cells), T, V (columns are those of the approved file; derive them from the file, do not hard-code). The database stores no formula origin. Formula counts per column and the openpyxl limits (no "shared" flag) are in `source-state.md`, "Related project context". Choose: (a) a per-cell origin table written by the import, so partly-formula columns (C, L, S) are labelled correctly (needs a re-import); (b) a per-column label from the verification, with "may be derived" on partly-formula columns. | Label by column with "may be derived" on C, L and S, and state that existing rows have no recorded cell origin. |
+| D7 | Q-S2 label granularity. | **Answered 2026-11-29 by the Human Controller via Kiro session: option (b).** Per-column formula label `workbook-derived (cached)`, no per-cell storage. Background: Q-S2 approves cached snapshots with restrictions and requires per-cell formula origin and the label `workbook-derived (cached)`. The workbook has formula columns A, B, C (mostly), E, L (44 cells), M, N, O, Q, R, S (241 cells), T, V (columns are those of the approved file; derive them from the file, do not hard-code). The database stores no formula origin. Formula counts per column and the openpyxl limits (no "shared" flag) are in `source-state.md`, "Related project context". Choose: (a) a per-cell origin table written by the import, so partly-formula columns (C, L, S) are labelled correctly (needs a re-import); (b) a per-column label from the verification, with "may be derived" on partly-formula columns. | Closed. Label by column with "may be derived" on partly-formula columns (C, L and S), and state that existing rows have no recorded cell origin. |
 
 Newly surfaced, no owner decision needed: the SOURCE_OF_TRUTH cross-reference `DECISIONS/0004-source-of-truth-decisions.md` exists only in `worklens2/docs/DECISIONS`. This repository has ADRs 0001 to 0003 on unrelated topics. Q-B decisions (`0003-open-questions.md` in `worklens2`) are not in this repository.
+
+---
+
+# Part B: Knowledge building (Proposed, 2026-11-29)
+
+**Status: Proposed. Nothing in Part B is built or approved.** Part A (Requirements 1 to 14 above) is the read-only Explorer: browse, search, filter, detail, provenance. Its tasks are complete (`tasks.md`, `verification.md`). Part B reuses Part A unchanged and adds the ability to enrich what Part A shows. Writes are blocked until the owner answers D8, D9 and D14 and approves the new tables (database gate in `AGENTS.md`).
+
+## Purpose and boundary
+
+Activity Explorer is the input layer of WorkLens. It turns stored Activity rows into structured, evidenced and validated operational knowledge that later features can rely on. Users explore what exists, see what is missing, add or review information, and validate it.
+
+Outside Activity Explorer (downstream, not specified here): insights, automation assessment, eligibility scoring, proposals, approval, impact tracking, workload calculations. Q-B decisions stay open (Requirement 14 still applies).
+
+## Information kinds (Proposed)
+
+Every value the Explorer shows belongs to exactly one kind and carries its label. `Validated` is a state, not a kind: a user or AI item keeps its origin after validation.
+
+| Kind | What it is | Can change? |
+|---|---|---|
+| Source | Stored text from the workbook (`record`). | Never by the Explorer. |
+| Workbook-derived (cached) | Formula-origin source value (Requirement 12). | Never. |
+| User input | Text entered in the Explorer by a named person. | Yes, as new versions. |
+| AI-generated | Text proposed by an AI through the AI Provider Adapter. Always starts as `proposed`. | Only by review. |
+
+## Glossary (Part B)
+
+- **Knowledge_Item**: One piece of added information about one Activity (identified by its CONCAT). It has an Aspect, a body, an origin (`user` or `ai`), a state, and who and when for creation and review. Never stored in `record`.
+- **Aspect**: `description`, `steps`, `process_diagram` or `application`. Four values, no others until the owner adds one.
+- **State**: `draft` (user input, not reviewed), `proposed` (AI output, not reviewed), `validated`, `rejected`. A changed item becomes a new item that supersedes the old one. Old versions stay inspectable.
+- **Evidence**: A reference attached to a Knowledge_Item: the Activity's Source_Row, an http or https link, or a short text note. Not a file upload.
+- **Gap**: An Aspect with no Knowledge_Item that is `draft`, `proposed` or `validated` (missing), or whose items are not yet `validated`.
+- **Readiness**: Per Activity, the state of each required Aspect. Shown as states and counts. Never a score or a percentage.
+- **Process_Diagram**: A documented picture or structured flow of how the Activity is done. **Not** a Workflow. A Workflow is the tracked item with Stage and Status that already exists (`workflow_db`). See D8.
+
+## Requirements
+
+### Requirement 15: One Activity-centred structure
+
+**User Story:** As a workflow coordinator, I want one place that shows an Activity, what is known about it and what is missing, so that I do not switch between pages.
+
+#### Acceptance Criteria
+
+1. THE Activity_Explorer SHALL keep the Part A list, search, filters and Activity_Detail and SHALL add to the Activity_Detail these sections in this order: Source, Process, Applications, Workflow, Evidence and Readiness.
+2. THE Source section SHALL be the Part A detail, unchanged.
+3. THE Activity list SHALL add a Readiness column (one state per required Aspect) and a Gap filter ("has a gap in Aspect X").
+4. WHEN the user closes the Activity_Detail, THE Activity_Explorer SHALL keep search, filters, sort and page (Requirement 6.8).
+5. THE Activity_Explorer SHALL NOT show insights, assessments, scores, recommendations, proposals, approvals or impact figures.
+
+### Requirement 16: Keep kinds separate and labelled
+
+**User Story:** As an auditor, I want to tell source data from added information at a glance, so that nothing added is mistaken for source.
+
+#### Acceptance Criteria
+
+1. THE Activity_Explorer SHALL show a kind label (Source, Workbook-derived (cached), User input, AI-generated) and, for Knowledge_Items, the state, on every value it displays.
+2. THE system SHALL store Knowledge_Items in additive tables keyed by the Activity's CONCAT and SHALL NOT write to, or add a column to, `record` (Requirement 2.2 applies).
+3. WHEN a Knowledge_Item is shown next to a Source value of the same topic (for example `APPS` and an `application` item), THE Activity_Explorer SHALL show both and SHALL NOT overwrite or hide the Source value.
+4. A re-import SHALL NOT delete or change Knowledge_Items. IF a re-import removes the CONCAT of an Activity that has Knowledge_Items, THEN THE Explorer SHALL keep the items and flag them "Activity no longer in source".
+5. THE API SHALL return the kind, state, author and review data of every Knowledge_Item and SHALL NOT merge them into source fields.
+
+### Requirement 17: Enrich process information
+
+**User Story:** As a workflow coordinator, I want to record how an Activity is done, so that the knowledge exists beyond a link to Confluence.
+
+#### Acceptance Criteria
+
+1. THE Activity_Explorer SHALL let a user add a `description`, `steps` or `process_diagram` Knowledge_Item to an Activity as `draft` with origin `user`.
+2. WHEN no non-rejected item exists for an Aspect, THE Process section SHALL show the existing not-documented message for it ("No description is documented for this Activity", and the same pattern for steps and diagram) and the Activity's `Link Confluence` as the place to look (Create Workflow spec, Requirement 3).
+3. WHEN a user changes a `validated` item, THE system SHALL create a new `draft` item that supersedes it and SHALL keep the validated version inspectable.
+4. THE Explorer SHALL NOT derive, summarise or generate process information from `record` columns. Only users, and AI output that passes Requirement 21, add it.
+5. THE body limit and the Process_Diagram format are Open Decision D13. Until decided, `process_diagram` is not offered.
+
+### Requirement 18: Map applications
+
+**User Story:** As a workflow coordinator, I want to see which applications an Activity uses, so that application-level questions can be answered later.
+
+#### Acceptance Criteria
+
+1. THE Applications section SHALL show the stored `APPS` text as Source, unchanged.
+2. THE Activity_Explorer SHALL let a user add an `application` Knowledge_Item (one application name per item) to an Activity. Several items per Activity are allowed.
+3. THE Explorer SHALL NOT split `APPS` into applications, merge spelling variants or match names to a catalog on its own (Q-B7).
+4. WHERE the owner approves an application catalog (D11), THE Explorer SHALL let the user pick from it. Until then the name is free text and is labelled so.
+
+### Requirement 19: Show the Workflow, keep creation where it is
+
+**User Story:** As a workflow coordinator, I want to see an Activity's Workflow in context, so that I know whether work has started.
+
+#### Acceptance Criteria
+
+1. THE Workflow section SHALL show, read-only from the existing Workflow tables, the Workflow's Stage, Status and creation time when the Activity has a Workflow, and "No Workflow" otherwise.
+2. THE Workflow section SHALL offer "Create Workflow" and "Open Workflow" that open the existing Create Workflow review and the existing Workflow detail. Their rules are unchanged: eligibility, one Workflow per Activity, no History row on creation, History tracks Stage and Status changes only.
+3. THE Activity_Explorer SHALL NOT change a Stage or a Status and SHALL NOT decide eligibility.
+4. THE Part A statements "no Workflow in the detail" (Requirement 6.6) and "no Workflow relationship" (Requirement 1.7) are narrowed to "no invented Workflow relationship". They are amended only after D8 is answered.
+
+### Requirement 20: Evidence and traceability
+
+**User Story:** As an auditor, I want to see where each added fact came from, so that I can trust or challenge it.
+
+#### Acceptance Criteria
+
+1. WHEN a user creates a Knowledge_Item, THE Explorer SHALL ask for at least one Evidence reference and SHALL accept the item without one only as "no evidence", which is shown as a Gap marker.
+2. THE Explorer SHALL show for each item: kind, origin, state, author, created time, reviewer and review time (when reviewed), and its Evidence. The Provenance of the Activity (Requirement 2.4) stays in the section.
+3. THE Explorer SHALL show an Evidence link only for a single http or https address, opened in a new tab with `rel="noopener noreferrer"` (Requirement 6.3). Anything else is plain text.
+4. THE Explorer SHALL NOT accept, store or fetch files or the content behind a link.
+
+### Requirement 21: Review AI-generated information
+
+**User Story:** As a reviewer, I want AI suggestions kept apart until I check them, so that nothing unverified becomes knowledge.
+
+#### Acceptance Criteria
+
+1. WHEN an AI item exists, THE Explorer SHALL show it as `proposed`, labelled AI-generated, with the model or run reference and the Evidence it was based on.
+2. THE Explorer SHALL let a named reviewer accept (becomes `validated`), edit (creates a new `draft` user item that supersedes it) or reject (`rejected`, kept inspectable) an AI item. An AI item SHALL NOT become `validated` without a named reviewer.
+3. THE AI SHALL be called only through the AI Provider Adapter, SHALL write only `proposed` items, and SHALL NOT change an existing `validated` item, a Source value or a state.
+4. Until the owner approves AI use and the provider (Q-T2, D10), THE repository SHALL contain no AI Provider Adapter code and no runtime agent code (`worklens-product-evolution` Requirement 21.3). Part B is then usable with user input only. A `proposed` state with no producer is allowed to exist in the data model and shown as empty.
+
+### Requirement 22: Validate and show readiness
+
+**User Story:** As a data steward, I want to confirm information and see what is still open, so that downstream work starts from validated input.
+
+#### Acceptance Criteria
+
+1. WHEN a named reviewer validates an item, THE system SHALL record the reviewer and the time and set the state to `validated`. Whether the reviewer may be the author is D12.
+2. THE Readiness of an Activity SHALL show, for each required Aspect, one of: Missing, Draft, Proposed, Validated. The required Aspects are D12. Until decided, all four Aspects are shown and none is called required.
+3. THE Explorer SHALL show Readiness only as states and integer counts (for example Activities with a Validated description). It SHALL NOT compute a score, percentage, weighting or "ready" verdict.
+4. THE Explorer_KPIs of Part A stay unchanged. Part B counts are shown in a separate strip and equal the counts of the same query used by the list.
+5. THE list SHALL be filterable by Aspect and State so that every Gap is reachable.
+
+### Requirement 23: Gates and boundaries for Part B
+
+**User Story:** As the project owner, I want Part B to wait for my decisions, so that no write path appears early.
+
+#### Acceptance Criteria
+
+1. UNTIL D8, D9 and D14 are answered and the new tables are approved, THE API SHALL expose no endpoint that writes a Knowledge_Item, and the Explorer SHALL show the Process, Applications and Evidence sections read-only and empty.
+2. THE implementation SHALL add no runtime dependency and SHALL change no existing table (additive tables only, idempotent one-transaction migration, Requirement 10.4).
+3. Knowledge_Item text is free text entered by users and is sensitive like source data. Logs, errors, specs and fixtures SHALL NOT contain it (Requirement 13). Tests SHALL use synthetic data.
+4. Part A tests SHALL keep passing without changed expectations, except where D8 narrows Requirement 6.6.
+5. THE implementation SHALL NOT start without owner approval of the Part B task list (G1, G9 style gate in `AGENTS.md`).
+
+## Part B Open Decisions
+
+None of these is answered. No option is chosen here.
+
+| ID | Question | Why it matters | Effect if unanswered |
+|---|---|---|---|
+| D8 | What does "Workflow" mean in the Explorer: the tracked Workflow (Stage and Status), a documented process flow (Process_Diagram), or both as two terms? May the detail show a linked Workflow (narrows R1.7 and R6.6)? | The word is used for two things. `domain-modeling` requires one term per concept. | Workflow section stays hidden. `process_diagram` stays out. |
+| D9 | How is "who" recorded for user input and validation? The per-user identity model is open (`worklens-product-evolution` D-05). Options include none yet, a typed name, or waiting for identity. | Validation without a named person breaks Requirements 20 and 22. | No writes (R23.1). |
+| D10 | Is AI generation in scope now, which provider (Q-T2), and may AI text be pasted in manually and labelled AI-generated meanwhile? | `worklens-product-evolution` Requirement 21.3 forbids AI code until decided. | AI items cannot be created. |
+| D11 | Is there an approved application catalog, how does `APPS` split into names, and who owns the list? | Q-B7 forbids merging variants. | Applications stay free text. |
+| D12 | Which Aspects are required for an Activity to count as complete, and may an author validate their own item? | Defines "Gap" and "Validated" meaning. | All Aspects shown, none required, no self-validation rule. |
+| D13 | Body limits and Process_Diagram format (plain text steps, structured list, or a diagram notation). | Storage and UI differ. | `process_diagram` not offered. |
+| D14 | May Knowledge_Items be stored in `data/worklens.db` through additive tables, and what happens at re-import (this spec proposes keep and flag by CONCAT)? | Database gate. GT-9 style re-import policy for user data. | No tables, no writes. |
+| D15 | Does Part B stay in this spec or become its own spec? Is an ADR (next free number in `docs/DECISIONS/`) needed for the kinds and states model? | This spec is already a large Part A record. | Part B stays here as Proposed. |
+
+## Conflicts found with existing specs
+
+| Where | Conflict | Handling here |
+|---|---|---|
+| Part A R6.6, R1.7 | Detail shows no Workflow. | Narrowed after D8 (R19.4). |
+| Part A R10.3 | No Workflow creation changes. | Holds. Creation stays in the existing flow (R19.2). |
+| `create-workflow-activity-detail` R3.5 | Never derive description, steps or diagram. | Holds. Only user input or reviewed AI text is shown, labelled. That view is not changed by Part B. Showing validated items there is a later decision. |
+| `worklens-product-evolution` R21.3 | No AI code before Q-T2. | R21.4 and D10. |
+| `worklens-product-evolution` R18, D-05 | No assessment edit endpoints and no identity model. | Knowledge_Items are not assessments. They still need "who" (D9). |
+| `worklens-product-evolution` R20.5, R20.6 | Do not pick a current category column. | Part B adds no category Aspect. |
+| Stack | `worklens-product-evolution` targets FastAPI and PostgreSQL. `work_lens` runs SQLite and the standard-library server. | Part B follows the running stack, decides nothing about convergence (as in Part A). |

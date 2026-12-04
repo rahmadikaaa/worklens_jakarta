@@ -215,16 +215,22 @@ def list_eligible_overview(
     offset: int = 0,
     search: str = "",
     workflow: str = "",
+    type_activity: str | None = None,
+    type_blank: bool = False,
 ) -> dict:
     """Every eligible Activity (Category Notes exactly 'To Be Automated'), with its Workflow if it has one.
 
     `workflow` is '' (all), 'with' (already has a Workflow) or 'without'. Search is a case-insensitive substring match
     on activity name, DIV, DEPT, apps and CONCAT. `total`, `with_workflow` and `without_workflow` count all eligible
-    Activities; `filtered` counts those matching the search and filter. Everything is read from the Activity Master and
+    Activities; `filtered` counts those matching the search and filter. `by_type` counts the Activities matching the
+    search and `workflow` filter per exact stored `TYPE ACTIVITY` (blank values form one entry with value None).
+    `type_activity` (exact value) or `type_blank` narrows `filtered` and `items` only, not the counts. Everything is read from the Activity Master and
     the Workflow tables; nothing is stored or changed."""
     _page(limit, offset, search)
     if workflow not in _WORKFLOW_FILTERS:
         raise InvalidQueryError("workflow must be with, without or empty")
+    if type_activity is not None and type_blank:
+        raise InvalidQueryError("type_activity and type_blank cannot be used together")
     con = _open(db_path)
     try:
         base = (
@@ -249,11 +255,26 @@ def list_eligible_overview(
         elif workflow == "without":
             clauses.append("w.workflow_id IS NULL")
         where = "".join(f" AND {c}" for c in clauses)
+        blank = "TRIM(COALESCE(r.\"TYPE ACTIVITY\", '')) = ''"
+        by_type = [
+            {"value": r[0], "count": r[1]}
+            for r in con.execute(
+                f'SELECT CASE WHEN {blank} THEN NULL ELSE r."TYPE ACTIVITY" END AS v, COUNT(*) AS n' + base + where
+                + " GROUP BY v ORDER BY n DESC, v IS NULL, v",
+                params,
+            )
+        ]
+        if type_activity is not None:
+            clauses.append('r."TYPE ACTIVITY" = ?')
+            params.append(type_activity)
+        elif type_blank:
+            clauses.append(blank)
+        where = "".join(f" AND {c}" for c in clauses)
         filtered = con.execute("SELECT COUNT(*)" + base + where, params).fetchone()[0] if clauses else total
         rows = con.execute(
-            'SELECT r."CONCAT" AS activity_concat, r."ACTIVITY NAME" AS activity_name, r."DIV" AS div, r."DEPT" AS dept, '
-            f'r."APPS" AS apps, r."{ELIGIBLE_COLUMN}" AS category_notes, w.workflow_id, w.stage_code, s.stage_name, '
-            "w.status_code, st.status_name"
+            'SELECT r.id AS id, r."CONCAT" AS activity_concat, r."ACTIVITY NAME" AS activity_name, r."DIV" AS div, r."DEPT" AS dept, '
+            f'r."APPS" AS apps, r."{ELIGIBLE_COLUMN}" AS category_notes, r."TYPE ACTIVITY" AS type_activity, '
+            "w.workflow_id, w.stage_code, s.stage_name, w.status_code, st.status_name"
             + base + where
             + ' ORDER BY r."ACTIVITY NAME" COLLATE NOCASE, r.id LIMIT ? OFFSET ?',
             [*params, limit, offset],
@@ -263,6 +284,7 @@ def list_eligible_overview(
             "with_workflow": with_workflow,
             "without_workflow": total - with_workflow,
             "filtered": filtered,
+            "by_type": by_type,
             "limit": limit,
             "offset": offset,
             "items": [dict(r) for r in rows],
